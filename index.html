@@ -26,7 +26,7 @@ button,input{font:inherit;color:inherit}
 .chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px;cursor:pointer;white-space:nowrap}
 .chip.live{border-color:var(--tense);color:var(--tense);font-weight:700}
 .tabs{display:flex;gap:4px;padding:8px max(4vw,16px) 0}
-.tabs button{flex:1;max-width:160px;min-height:44px;border:0;background:none;border-bottom:3px solid transparent;font-weight:700;color:var(--mute);cursor:pointer}
+.tabs button{flex:1;max-width:160px;font-size:clamp(13px,3.6vw,15px);padding:0 2px;white-space:nowrap;min-height:44px;border:0;background:none;border-bottom:3px solid transparent;font-weight:700;color:var(--mute);cursor:pointer}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
 main{max-width:720px;margin:0 auto;padding:18px max(4vw,16px) 60px}
 .view{display:none}.view.on{display:block}
@@ -74,8 +74,14 @@ h2{font-size:18px;margin:0 0 10px}
 .talk .m{opacity:0}.talk .mo{animation:talk .18s infinite alternate}
 @keyframes talk{from{opacity:1;transform:scaleY(.4)}to{opacity:1;transform:scaleY(1)}}
 .mo{transform-origin:100px 114px}
-.stage.cam{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;padding:10px}
+.stage.cam{padding:0;background:#000!important}
+.stage.cam #bigFace{position:absolute;right:10px;top:10px;width:30%;max-width:150px;z-index:2;border-radius:12px;overflow:hidden;background:var(--lvbg);border:2px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .stage.cam svg.big{width:100%;max-width:none}
+.stage.cam .self{aspect-ratio:4/5;max-height:60vh;border-radius:18px;box-shadow:none}
+.tags{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}
+.tags span{background:rgba(217,59,63,.93);color:#fff;font-weight:900;font-size:16px;padding:4px 11px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tags span.ok{background:rgba(29,138,95,.9)}
+.tags.alt{position:static;justify-content:center;margin:4px 0 8px}
 .self{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.22);align-self:stretch}
 .self[hidden]{display:none}
 .self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
@@ -118,6 +124,30 @@ h2{font-size:18px;margin:0 0 10px}
 .reads li:first-child{border-top:0;padding-top:0}
 .reads b{display:block}
 .reads small{color:var(--mute)}
+.cont li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.cont .st{font-size:13px;font-weight:900;border-radius:7px;padding:2px 8px;color:#fff;background:var(--ok);white-space:nowrap;margin-top:2px}
+.cont .bad .st{background:var(--tense)}.cont .na .st{background:var(--mute)}
+.cont q{display:block;quotes:none;margin-top:6px;padding:6px 10px;border-left:3px solid var(--line);color:var(--ink);font-size:14px;background:color-mix(in srgb,var(--line) 35%,transparent);border-radius:0 8px 8px 0;overflow-wrap:anywhere}
+.cont .bad q{border-left-color:var(--tense)}
+.dcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.dcard h2{margin:0}.dcard p{margin:0;color:var(--mute);font-size:15px}
+.dcard .rec2{font-size:13px;color:var(--mute)}
+.dcard .badge2{display:inline-block;background:var(--tense);color:#fff;border-radius:7px;font-size:13px;font-weight:900;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.dcard.reco{border-color:var(--tense);box-shadow:inset 0 0 0 1px var(--tense)}
+.drun{text-align:center;max-width:520px;margin:0 auto}
+.dhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}
+.dots i.ok{background:var(--ok)}.dots i.ng{background:var(--tense)}.dots i.cur{outline:2px solid var(--ink);outline-offset:2px}
+.dface{width:120px;margin:0 auto;border-radius:16px;overflow:hidden;background:var(--lvbg)}
+.dface svg{width:100%;display:block}
+.dlive{min-height:34px;margin:10px 0 0;font-weight:900;font-size:18px}
+.dlive .z{display:inline-block;border-radius:9px;padding:3px 12px;color:#fff}
+.dfb{min-height:20px;text-align:left}
+.dfb .card{margin-top:10px}
+.dfb .res{font-size:26px;font-weight:900}
+.dfb q{display:block;quotes:none;margin-top:8px;padding:6px 10px;border-left:3px solid var(--line);font-size:15px;border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--line) 35%,transparent);overflow-wrap:anywhere}
+.dfb .hint{margin-top:8px;font-size:15px}
+.dfb .hint b{color:var(--ok)}
 .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .clip{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:transparent;cursor:pointer;min-height:92px}
 .clip.bad{border-color:var(--tense)}
@@ -154,13 +184,14 @@ h2{font-size:18px;margin:0 0 10px}
 </header>
 <nav class="tabs">
   <button type="button" data-tab="home" class="on">面接</button>
+  <button type="button" data-tab="drill">特訓</button>
   <button type="button" data-tab="history">記録</button>
   <button type="button" data-tab="about">ほかとの違い</button>
 </nav>
 <main>
 <section id="home" class="view on">
   <h1>面接官を選んで、崩れずに答えきれるか試す。</h1>
-  <p class="lead">1回60秒。最初の20秒は穏やかに聞かれ、そこから急に圧がかかります。その前後で話し方がどれだけ変わったかが「崩れ度」。40未満でクリアです。</p>
+  <p class="lead">最初の20秒は雑談。そこで普段のあなたを測ってから本題に入り、急に圧がかかります。本題は30秒か1分（質問による）。雑談と本題で話し方や表情がどれだけ変わったかが「崩れ度」で、40未満でクリアです。</p>
   <div class="lvs" id="lvList"></div>
   <div class="card">
     <h2>出題範囲</h2>
@@ -188,7 +219,8 @@ h2{font-size:18px;margin:0 0 10px}
 </section>
 
 <section id="rec" class="view">
-  <div class="stage" id="stage"><div id="bigFace"></div><div class="self" id="selfBox" hidden><video id="selfView" playsinline muted autoplay></video><span class="rec"><i></i>REC</span></div></div>
+  <div class="stage" id="stage"><div id="bigFace"></div><div class="self" id="selfBox" hidden><video id="selfView" playsinline muted autoplay></video><span class="rec"><i></i>REC</span><div class="tags" id="tags"></div></div></div>
+  <div class="tags alt" id="tagsAlt"></div>
   <div class="bubble" id="bubble"></div>
   <div class="phase"><span id="phaseLabel">基準を測っています</span><b id="clock">0:20</b></div>
   <div class="pbar"><div class="a"><i id="pa"></i></div><div class="b"><i id="pb"></i></div></div>
@@ -196,13 +228,31 @@ h2{font-size:18px;margin:0 0 10px}
     <svg viewBox="-14 0 228 114" id="gaugeSvg"></svg>
     <div class="gnum" id="gnum">—</div>
   </div>
-  <div class="cause" id="cause"><em>最初の20秒であなたの「普段」を測ります</em></div>
+  <div class="cause" id="cause"><em>最初の20秒の雑談で、あなたの「普段」を測ります</em></div>
   <p class="qmini" id="qmini"></p>
   <button id="stopBtn" class="btn ghost wide" type="button" style="max-width:420px">やめる</button>
-  <div id="prep" class="prep"><b id="prepBig"></b><span id="prepSmall"></span></div>
 </section>
 
 <section id="result" class="view"><div id="resBody"></div></section>
+
+<section id="drill" class="view">
+  <h1>苦手だけを、短く鍛える</h1>
+  <p class="lead">1回5問・2分ほど。1問ごとに、その場で○×と直し方が出ます。面接の結果から、あなたの苦手に合う特訓に「おすすめ」が付きます。</p>
+  <div id="drillList"></div>
+</section>
+
+<section id="drillRun" class="view">
+  <div class="drun">
+    <div class="dhead"><span class="tag" id="dName" style="--c:var(--ink)"></span><span id="dDots" class="dots"></span></div>
+    <div class="dface" id="dFace"></div>
+    <div class="bubble" id="dPrompt"></div>
+    <div class="phase"><span id="dPhase"></span><b id="dClock"></b></div>
+    <div class="pbar"><div class="b" style="flex:1"><i id="dBar"></i></div></div>
+    <div id="dLive" class="dlive"></div>
+    <div id="dFb" class="dfb"></div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="dNext" type="button" hidden>次へ</button><button class="btn ghost" id="dStop" type="button">やめる</button></div>
+  </div>
+</section>
 
 <section id="history" class="view">
   <h1>崩れ度の推移</h1>
@@ -227,7 +277,7 @@ h2{font-size:18px;margin:0 0 10px}
       <thead><tr><th></th><th>一般的なAI面接練習</th><th>このサイト</th></tr></thead>
       <tbody>
         <tr><td>測るもの</td><td>落ち着いて話したときの話し方や内容</td><td>圧をかけられたとき、話し方がどれだけ変わるか</td></tr>
-        <tr><td>比べる相手</td><td>「理想の話し方」の目安</td><td>20秒前の自分</td></tr>
+        <tr><td>比べる相手</td><td>「理想の話し方」の目安</td><td>同じ面接の最初の雑談をしていた自分</td></tr>
         <tr><td>緊張</td><td>ほとんどかからない</td><td>面接官が割り込み、圧をかけてくる（Lv1〜5）</td></tr>
         <tr><td>話している間</td><td>終わってから結果が出る</td><td>針がその場で振れ、何が崩れているかが出る</td></tr>
         <tr><td>見た目</td><td>表情や目線を、その回の点数として出す</td><td>目線・まばたき・うつむき・顔の動きが、圧の前後でどう変わったかを測る</td></tr>
@@ -237,12 +287,12 @@ h2{font-size:18px;margin:0 0 10px}
     </table>
   </div>
   <div class="card">
-    <h2>なぜ「20秒前の自分」と比べるのか</h2>
-    <p style="margin:0">声の高さや話す速さは、もともと人によって違います。他人の平均を基準にすると、もともと早口な人は毎回「早口です」と言われてしまいます。同じ回答の中で、圧がかかる前の自分と比べれば、緊張で変わった分だけが数字に出ます。</p>
+    <h2>なぜ「雑談中の自分」と比べるのか</h2>
+    <p style="margin:0">声の高さや話す速さ、表情は、もともと人によって違います。他人の平均を基準にすると、もともと早口な人は毎回「早口です」と言われてしまいます。本物の面接と同じように最初は雑談から入り、そのときの自分と本題に答えている自分を比べれば、緊張で変わった分だけが数字に出ます。</p>
   </div>
   <div class="card">
     <h2>崩れ度の決め方</h2>
-    <p style="margin:0 0 8px">最初の20秒（基準）と、圧がかかってからの40秒（本番）を比べ、項目ごとに0〜100点をつけて平均します。50点が「はっきり違う」の目安です。</p>
+    <p style="margin:0 0 8px">最初の20秒の雑談（普段）と、圧がかかる本題（30秒か1分）を比べ、項目ごとに0〜100点をつけて平均します。50点が「はっきり違う」の目安です。</p>
     <ul class="notes" style="margin:0">
       <li>話す速さ：±15%で50点</li>
       <li>「えー」「あのー」：+2回/分で50点</li>
@@ -269,6 +319,7 @@ h2{font-size:18px;margin:0 0 10px}
   </div>
 </section>
 </main>
+<div id="prep" class="prep"><b id="prepBig"></b><span id="prepSmall"></span></div>
 <div id="toast" role="status"></div>
 
 <script id="core">
@@ -441,6 +492,125 @@ function nextFollowUp(list,asked,t){for(const pass of[1,0]){for(let i=0;i<list.l
 /* レベルの口調で、相手の言葉を拾って聞き返す */
 function echoLine(lv,ph,line){const q=line.replace(/^その(取り組み|ゼミや研究|強み|弱み)/,'$1');
   return[`「${ph}」のお話、いいですね。${q}`,`「${ph}」についてですが、${q}`,`「${ph}」の件。${q}`,`「${ph}」ね。で、${q}`,`「${ph}」とか言ってましたけど、${q}`][lv-1]}
+/* ===== 答えの中身の崩れ（文字起こしから機械的に判定） ===== */
+const NUM_RE=/[0-9０-９]+|[一二三四五六七八九十百千万]+(?=[人名割%％円件回年ヶか月時間日倍位個店社校点])/g;
+const KATA_RE=/[ァ-ヴー]{3,}|[A-Za-zＡ-Ｚａ-ｚ]{2,}/g;
+const VAGUE_RE=/いろいろ|色々|頑張|がんば|なんか|ちゃんと|しっかり|とても|すごく|めっちゃ|たくさん|様々|さまざま|いい感じ|みたいな|的な/g;
+const CONC_RE=/結論|一言で|端的に|要するに|つまり|(強み|弱み|短所|長所|理由|志望|目標|軸|やりたいこと|頑張ったこと|力を入れたこと|学んだこと|答え)は|^(はい|いいえ)|^[^、。]{0,12}(です|でした|ます|ました)/;
+const cnt=(t,re)=>((t||'').match(re)||[]).length;
+const clean=t=>(t||'').replace(/[\s「」]/g,'');
+/* 発話のまとまり（音声認識の区切り＋句点）に分ける */
+function units(fins){return fins.flatMap(f=>clean(f).split(/[。？！?!]/)).filter(u=>u.length>=2)}
+function spec(t){const c=clean(t).length||1;return{chars:c,num:cnt(t,NUM_RE),kata:cnt(t,KATA_RE),vague:cnt(t,VAGUE_RE),s:(cnt(t,NUM_RE)+cnt(t,KATA_RE))/c*100,v:cnt(t,VAGUE_RE)/c*100}}
+const LEAD=/^(えー+と?|えっと|あのー*|あの|まあ|そうですね|そうですねー|はいそうですね|うーん|んー)[、。]?/;
+function hasConclusion(t){let c=clean(t);for(let i=0;i<4;i++)c=c.replace(LEAD,'');c=c.slice(0,45);return c.length>=4&&CONC_RE.test(c)}
+/* 割り込みの質問が何を求めているか */
+function demandOf(q){
+  if(/数字|どれくらい|何人|何点|規模|いくら|何割|何社/.test(q))return{type:'num',label:'数字'};
+  if(/なぜ|どうして|理由|言い切れる/.test(q))return{type:'why',label:'理由'};
+  if(/結論|一言|短く|何が言いたい|早く/.test(q))return{type:'short',label:'結論'};
+  if(/結果|どうなった/.test(q))return{type:'result',label:'結果'};
+  if(/役割|立ち位置/.test(q))return{type:'role',label:'自分の役割'};
+  if(/感じ|どう思|思って|評価/.test(q))return{type:'feel',label:'考えや評価'};
+  if(/再現性|活き|活か/.test(q))return{type:'apply',label:'どう活かすか'};
+  return{type:'any',label:'返答'};
+}
+function answered(type,a){const t=clean(a);if(t.length<6)return false;
+  switch(type){
+    case'num':return cnt(t,NUM_RE)>0;
+    case'why':return/から|ため|理由|というのも|なぜなら|ので/.test(t);
+    case'short':return hasConclusion(t)||units([a])[0]?.length<=40;
+    case'result':return/結果|なった|増え|減|伸び|達成|できた|でき|上が|改善/.test(t);
+    case'role':return/役割|担当|リーダー|まとめ|係|代表|副/.test(t);
+    case'feel':return/思|感じ|考え|評価|言われ/.test(t);
+    case'apply':return/活か|活き|貢献|生か|でき(る|ます)|再現/.test(t);
+    default:return t.length>=15}}
+/* 同じ言い回しの繰り返し（ひらがなだけの決まり文句は除く） */
+function loops(t){const c=clean(t).replace(/[、。？！]/g,'');const n={};
+  for(let i=0;i+7<=c.length;i++){const g=c.slice(i,i+7);if((g.match(/[一-龠々ァ-ヴーA-Za-z0-9０-９]/g)||[]).length<2||/と思い|ですけど|ていただ|させて/.test(g))continue;n[g]=(n[g]||0)+1}
+  const out=[];Object.entries(n).sort((a,b)=>b[1]-a[1]).forEach(([g,k])=>{if(k>=2&&!out.some(o=>o.g.includes(g.slice(0,5))||g.includes(o.g.slice(0,5))))out.push({g,k})});return out.slice(0,3)}
+const qt=(t,n=28)=>{t=clean(t);return t.length>n?t.slice(0,n)+'…':t};
+/* segs: [{q,kind:'q'|'intr',fins:[...]}]（最初が本題）、small: 雑談のfins */
+function analyzeContent(segs,small){
+  const all=segs.flatMap(s=>s.fins),txt=all.join('');
+  if(clean(txt).length<20)return null;
+  const first=segs[0],later=segs.slice(1).filter(s=>clean(s.fins.join('')).length>=6);
+  const out=[];
+  /* 1. 結論 */
+  {const f=hasConclusion(first.fins.join(''));const lc=later.map(s=>({s,c:hasConclusion(s.fins.join(''))}));const miss=lc.filter(x=>!x.c);
+   if(!later.length)out.push({key:'conc',label:'結論から話せているか',state:f?'ok':'bad',head:f?'最初の答えは結論から話せた':'最初の答えから結論が後回しになった',quote:f?'':`あなた「${qt(first.fins.join(''))}」`});
+   else if(f&&miss.length/later.length>=0.5)out.push({key:'conc',label:'結論から話せているか',state:'bad',head:'結論が消えた',detail:`割り込まれる前は結論から話せていたのに、割り込まれた後は${later.length}回中${miss.length}回、結論が出てきませんでした。`,quote:`「${miss[0].s.q}」→ あなた「${qt(miss[0].s.fins.join(''))}」`});
+   else if(!f)out.push({key:'conc',label:'結論から話せているか',state:'bad',head:'最初から結論が後回し',detail:'割り込まれる前から、答えが結論で始まっていませんでした。',quote:`あなた「${qt(first.fins.join(''))}」`});
+   else out.push({key:'conc',label:'結論から話せているか',state:'ok',head:'割り込まれても結論から話せた'})}
+  /* 2. 質問に答えたか */
+  {const ask=segs.slice(1).filter(s=>s.kind==='intr');
+   if(!ask.length)out.push({key:'ans',label:'聞かれたことに答えたか',state:'na',head:'割り込みの質問がありませんでした'});
+   else{const r=ask.map(s=>{const d=demandOf(s.q);return{s,d,ok:answered(d.type,s.fins.join(''))}}),ng=r.filter(x=>!x.ok);
+     out.push(ng.length?{key:'ans',label:'聞かれたことに答えたか',state:'bad',head:`聞かれたことに答えていない（${ask.length}問中${ng.length}問）`,detail:ng.map(x=>`「${x.s.q}」は${x.d.label}を聞かれていたのに、答えに${x.d.label}が入っていませんでした。`).slice(0,2).join(''),quote:`「${ng[0].s.q}」→ あなた「${qt(ng[0].s.fins.join(''))||'（無言）'}」`}
+       :{key:'ans',label:'聞かれたことに答えたか',state:'ok',head:`聞かれたことに答えられた（${ask.length}問）`})}}
+  /* 3. ループ */
+  {const L=loops(txt),bad=L.filter(x=>x.k>=3).length||L.length>=2;
+   out.push(bad?{key:'loop',label:'話がループしていないか',state:'bad',head:'話がループした',detail:'同じ言い回しを何度も使っています。言い換えるか、次の話に進みましょう。',quote:L.map(x=>`「${x.g}…」×${x.k}回`).join('、')}
+     :{key:'loop',label:'話がループしていないか',state:'ok',head:'同じ話の繰り返しはなかった'})}
+  /* 4. 具体性（割り込み前 vs 後。割り込み前が短いときは雑談と比べる） */
+  {const a0=first.fins.join(''),b0=later.map(s=>s.fins.join('')).join(''),useSmall=clean(a0).length<30;
+   const A=spec(useSmall?(small||[]).join(''):a0),B=spec(useSmall?txt:b0);
+   if(A.chars<20||B.chars<20)out.push({key:'spec',label:'具体性',state:'na',head:'比べるだけの量を話していません'});
+   else{const drop=B.s<A.s*0.6&&A.s>0.5,vag=B.v-A.v>=1&&B.vague>=2;
+     out.push(drop||vag?{key:'spec',label:'具体性',state:'bad',head:'具体性が落ちた',detail:`${useSmall?'雑談':'割り込まれる前'}は100字あたり数字・固有名詞が${A.s.toFixed(1)}個、あいまいな言葉が${A.v.toFixed(1)}個。${useSmall?'本題':'割り込まれた後'}は${B.s.toFixed(1)}個と${B.v.toFixed(1)}個でした。`,quote:B.vague?`あいまいな言葉：${[...new Set((useSmall?txt:b0).match(VAGUE_RE)||[])].slice(0,4).map(w=>'「'+w+'」').join('')}`:''}
+       :{key:'spec',label:'具体性',state:'ok',head:'具体性は保てた'})}}
+  /* 5. 一文の長さ */
+  {const ua=units(first.fins.length&&clean(first.fins.join('')).length>=30?first.fins:(small||[])),ub=units(later.length?later.flatMap(s=>s.fins):first.fins);
+   if(ua.length<1||ub.length<1)out.push({key:'len',label:'一文の長さ',state:'na',head:'比べるだけの量を話していません'});
+   else{const ma=mean(ua.map(u=>u.length)),mb=mean(ub.map(u=>u.length)),lng=ub.reduce((m,u)=>u.length>m.length?u:m,'');
+     const bad=(mb>=ma*1.4&&mb>=40)||lng.length>=120;
+     out.push(bad?{key:'len',label:'一文の長さ',state:'bad',head:'一文が長くなった',detail:`ひと息で話す長さが、平均${Math.round(ma)}字から${Math.round(mb)}字になりました。いちばん長いところは${lng.length}字です。`,quote:`「${qt(lng,40)}」`}
+       :{key:'len',label:'一文の長さ',state:'ok',head:`一文の長さは保てた（平均${Math.round(mb)}字）`})}}
+  return out;
+}
+/* ===== 特訓の判定（1問ごと） ===== */
+function templateFor(q){
+  if(/強み|長所/.test(q))return'私の強みは〇〇です。';if(/弱み|短所/.test(q))return'私の弱みは〇〇です。';
+  if(/志望|なぜ.*(弊社|業界)/.test(q))return'志望する理由は〇〇です。';if(/頑張|力を入れ/.test(q))return'私が力を入れたのは〇〇です。';
+  if(/自己紹介/.test(q))return'〇〇大学の〇〇です。';if(/軸/.test(q))return'私の就活の軸は〇〇です。';return'結論から言うと、〇〇です。'}
+const HINT={num:'「約〇人」「〇割」「〇か月」のように、数字から言い始めましょう。',why:'「理由は〇〇だからです」と、先に理由を言い切りましょう。',
+  short:'「一言で言うと〇〇です」と最初に言い切りましょう。',result:'「結果、〇〇になりました」と先に結果を言いましょう。',
+  role:'「私の役割は〇〇でした」と先に言いましょう。',feel:'「私は〇〇だと考えています」と先に言いましょう。',apply:'「〇〇の場面で活かせます」と具体的な場面を先に言いましょう。',any:'聞かれたことに、最初のひと言で答えましょう。'};
+/* rd: {q, fins:[...], lag:話し始めまでの秒, voiced:話した秒, tempo}, ctx:{target} */
+function judgeDrill(key,rd,ctx){
+  const all=rd.fins.join(''),us=units(rd.fins),u0=us[0]||'';
+  if(clean(all).length<4&&key!=='speed'&&key!=='silence')return{ok:false,head:'答えが聞き取れませんでした',hint:'スマホに少し近づいて、はっきり話してみましょう。'};
+  if(key==='conc'){
+    const c=hasConclusion(u0),len=clean(u0).length,lag=rd.lag;
+    if(c&&len<=45&&lag!=null&&lag<=4)return{ok:true,head:'結論から言えた',quote:`最初のひと言「${qt(u0,40)}」`};
+    const why=!c?'結論が後回しになった':len>45?`最初の一文が長すぎる（${len}字）`:'話し始めが遅い（'+(lag==null?'—':lag.toFixed(1))+'秒）';
+    return{ok:false,head:why,quote:`最初のひと言「${qt(u0,40)}」`,hint:`こう始めると◎：<b>${templateFor(rd.q)}</b>理由は…と続けます。`}}
+  if(key==='ans'){
+    const d=demandOf(rd.q),f2=us.slice(0,2).join('');
+    if(answered(d.type,f2))return{ok:true,head:`${d.label}をすぐ答えられた`,quote:`最初のひと言「${qt(u0,40)}」`};
+    return{ok:false,head:`${d.label}を聞かれたのに、最初のひと言に${d.label}がない`,quote:`最初のひと言「${qt(u0,40)}」`,hint:HINT[d.type]}}
+  if(key==='spec'){
+    const sp=spec(all),nums=(all.match(NUM_RE)||[]),kata=(all.match(KATA_RE)||[]),vg=[...new Set(all.match(VAGUE_RE)||[])];
+    const ok=sp.num+sp.kata>=2&&sp.vague<=1;
+    return{ok,head:ok?'具体的に話せた':(sp.num+sp.kata<2?'数字や固有名詞が足りない':'あいまいな言葉が多い'),
+      quote:`数字・固有名詞：${nums.concat(kata).slice(0,5).join('、')||'なし'}${vg.length?`／あいまい：${vg.slice(0,4).join('、')}`:''}`,
+      hint:ok?'':'「いろいろ頑張った」→「週3回、〇〇を30分」のように、数字か名前に置き換えましょう。'}}
+  if(key==='len'){
+    if(us.length<1)return{ok:false,head:'答えが聞き取れませんでした'};
+    const mx=us.reduce((m,u)=>u.length>m.length?u:m,''),av=mean(us.map(u=>u.length)),ok=us.length>=2&&mx.length<=45&&av<=32;
+    return{ok,head:ok?`短く切れた（平均${Math.round(av)}字）`:us.length<2?'ひと息で話し切ってしまった':`一文が長い（最長${mx.length}字）`,
+      quote:`いちばん長い一文「${qt(mx,45)}」`,hint:ok?'':'「〜で、〜して、〜なので」とつなげず、「〜です。」で一度切って、間を取りましょう。'}}
+  if(key==='silence'){
+    const lag=rd.lag,ok=lag!=null&&lag<=2&&rd.voiced>=2.5;
+    return{ok,head:lag==null?'話し始められなかった':ok?`${lag.toFixed(1)}秒で話し始められた`:`話し始めまで${lag.toFixed(1)}秒`,
+      quote:u0?`最初のひと言「${qt(u0,40)}」`:'',hint:ok?'':'考える時間がほしいときは「少し考えさせてください」と先に言えばOKです。黙るより、ずっと印象がいいです。'}}
+  if(key==='speed'){
+    if(!rd.tempo||rd.voiced<3)return{ok:false,head:'話した量が少なくて測れませんでした'};
+    const r=(rd.tempo/ctx.target-1)*100,ok=Math.abs(r)<=15;
+    return{ok,head:ok?`いつものペースで話せた（${r>=0?'+':''}${Math.round(r)}%）`:r>0?`早口になった（+${Math.round(r)}%）`:`遅くなった（${Math.round(r)}%）`,
+      hint:ok?'':r>0?'一文ごとに、ひと呼吸おいてから次へ。語尾をはっきり言い切ると自然に落ち着きます。':'詰まったら、結論だけ先に言ってしまいましょう。'}}
+  return{ok:false,head:''};
+}
 function verdict(n){return n<25?['ほぼ崩れていない','var(--ok)']:n<CLEAR_LINE?['少し崩れたが耐えた','var(--ok)']:n<65?['はっきり崩れた','var(--tense)']:['大きく崩れた','var(--tense)']}
 </script>
 
@@ -451,27 +621,30 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rand=(a,b)=>a+Math.random()*(b-a);
 const KEY='kuzure-meter-v2';
-/* 質問リスト（s=重要度の★の数、c=分類、f=深掘り質問）。★の多い順に、同じ★の中ではランダムに出す */
-const QBANK=[{"s": 3, "c": "ガクチカ", "q": "学生時代頑張ったことは？", "f": [{"s": 2, "q": "なぜそれに取り組もうと思ったのか、きっかけや動機は？"}, {"s": 2, "q": "所属していた団体の規模は？"}, {"s": 2, "q": "チームの中でのあなたの役割は？"}, {"s": 2, "q": "取り組みの中にはどのような課題があったか？"}, {"s": 1, "q": "なぜそれが課題であると考えたのか？"}, {"s": 1, "q": "その課題が発生していた原因は？"}, {"s": 2, "q": "原因に対してどのように行動し、どのような結果が出たか？"}, {"s": 1, "q": "何がモチベーションで続けられたのか？"}, {"s": 1, "q": "その取り組みを通して学んだこと、成長したことは?"}, {"s": 1, "q": "その取り組みで培ったものを弊社にどうやって活かすか？"}, {"s": 0, "q": "その取り組みの中で一番挑戦したことは？"}, {"s": 2, "q": "取り組みの中で最も困難だったことは？"}, {"s": 2, "q": "それをどう乗り越えた？"}, {"s": 0, "q": "その取り組みでの工夫の他に、どんな工夫ができそうか？"}, {"s": 0, "q": "その取り組みの中での失敗や後悔していることは？"}, {"s": 0, "q": "何がいけなかったのか？"}, {"s": 0, "q": "今ならそれをどう解決する？"}]}, {"s": 3, "c": "学業・インターン", "q": "学業で力を入れたことを教えてください", "f": []}, {"s": 2, "c": "学業・インターン", "q": "ゼミや研究で取り組んでいたことを教えてください", "f": [{"s": 1, "q": "その取り組み背景、目的を説明してください"}, {"s": 1, "q": "なぜそれに取り組もうと思ったのか？"}, {"s": 0, "q": "そのゼミや研究のゴールは？"}, {"s": 1, "q": "その取り組みの成果はどのような面で社会の役に立つか？"}, {"s": 1, "q": "その取り組みの中で最も困難だったことは？"}, {"s": 0, "q": "困難なことに対し、どう解決した、またはする予定？"}, {"s": 1, "q": "ゼミや研究でどんなことを培った？"}, {"s": 1, "q": "その内容をどう弊社に活かす？"}]}, {"s": 0, "c": "学業・インターン", "q": "なぜその大学や大学院を選んだのか？", "f": []}, {"s": 0, "c": "学業・インターン", "q": "なぜその学部や学科を選んだのか？", "f": []}, {"s": 1, "c": "学業・インターン", "q": "なぜそのゼミや研究室を選んだのか？", "f": []}, {"s": 2, "c": "学業・インターン", "q": "サマーインターンは何社行ったか？どこに行ったか？", "f": []}, {"s": 2, "c": "学業・インターン", "q": "インターンでどんなフィードバックを受けたか？", "f": []}, {"s": 1, "c": "学業・インターン", "q": "なぜ院や博士に行かずに就職なのか？（理系）", "f": []}, {"s": 1, "c": "学業・インターン", "q": "OB・OG訪問はしたか？印象に残った話は？", "f": []}, {"s": 2, "c": "ガクチカ", "q": "他に力を入れたことは？", "f": []}, {"s": 2, "c": "ガクチカ", "q": "チームで何かを成し遂げた経験は？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "就活の軸は？（1〜3つ）", "f": [{"s": 2, "q": "それぞれの理由は？"}, {"s": 2, "q": "この業界のどこと合致していると考えているか？"}]}, {"s": 3, "c": "パーソナリティ", "q": "自己紹介をしてください", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "この業界を志望しているのはなぜか？", "f": [{"s": 1, "q": "この業界に興味を持ったきっかけは？"}, {"s": 2, "q": "他業界ではダメな理由は？"}]}, {"s": 1, "c": "パーソナリティ", "q": "趣味や特技を教えてください", "f": []}, {"s": 3, "c": "パーソナリティ", "q": "自己PRをしてください", "f": []}, {"s": 3, "c": "パーソナリティ", "q": "強みは？（1〜3つ）", "f": [{"s": 3, "q": "その強みを発揮したエピソードは？"}, {"s": 2, "q": "他にその強みを発揮したエピソードはあるか？"}, {"s": 2, "q": "その強みをどう弊社に活かす？"}]}, {"s": 2, "c": "志望動機・企業", "q": "この業界の課題は何だと思うか？今後どうなると思うか？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "弊社を志望しているのはなぜか？", "f": [{"s": 1, "q": "弊社を知ったきっかけは？何に興味を持ったか？"}, {"s": 2, "q": "他社ではダメな理由は？"}]}, {"s": 3, "c": "パーソナリティ", "q": "弱みは？（1〜3つ）", "f": [{"s": 2, "q": "その弱みが露呈したエピソードは？"}, {"s": 1, "q": "その弱みはどう克服しようと意識しているか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "弊社でどのような活躍ができるか？", "f": []}, {"s": 1, "c": "志望動機・企業", "q": "弊社でのキャリアプランは？（3年、5年、10年後など）", "f": [{"s": 0, "q": "それを達成するためにやろうと思っていることは？"}]}, {"s": 1, "c": "パーソナリティ", "q": "周りからはどんな人と言われることが多いか？", "f": [{"s": 0, "q": "なぜそう思われていると考えるか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "入社後にやりたい仕事は？その理由も", "f": [{"s": 1, "q": "希望の勤務地や職種や部署が叶わなくても大丈夫か？"}, {"s": 0, "q": "転勤や海外駐在は可能か？"}]}, {"s": 0, "c": "パーソナリティ", "q": "他人と意見が食い違った時、どう対処するか？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "人とコミュニケーションを取るときに気を付けていることは？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "他社の選考状況は？", "f": [{"s": 1, "q": "他の業界はなぜ受けているのか？"}]}, {"s": 2, "c": "パーソナリティ", "q": "小学生の頃から今までどんな人だったか？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "自分の性格を端的に表してください。その理由も", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "内定が出たら就活は終えるか？複数内定なら何を基準に決めるか？", "f": [{"s": 1, "q": "各社の志望順位は？"}]}, {"s": 2, "c": "パーソナリティ", "q": "モチベーションの源泉は？その理由も", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "どんな時にストレスを感じるか？", "f": [{"s": 0, "q": "ストレスの対処法は？"}]}, {"s": 3, "c": "志望動機・企業", "q": "弊社の志望度は？", "f": []}, {"s": 2, "c": "志望動機・企業", "q": "弊社の弱みは何だと思うか？", "f": [{"s": 2, "q": "その改善方法は何だと思うか？"}]}, {"s": 0, "c": "パーソナリティ", "q": "優秀だと思う人はどのような人か？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "どのような人が苦手か？", "f": [{"s": 0, "q": "そういった人にはどう対処するか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "弊社の強みは何だと思うか？", "f": []}, {"s": 1, "c": "志望動機・企業", "q": "弊社のサービスや製品についてどう思うか？好きな製品など", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "リーダーシップを発揮した経験は？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "どんな職場環境が自分に合うと思うか？", "f": []}, {"s": 0, "c": "志望動機・企業", "q": "これまで会った弊社の社員にどんな印象を持ったか？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "チームや組織の中ではどういう立ち位置になることが多いか？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "挫折経験を教えてください", "f": [{"s": 1, "q": "挫折をどう乗り越えたか？"}, {"s": 1, "q": "挫折から何を学んだか？"}]}, {"s": 2, "c": "その他", "q": "ケース面接形式の質問（例：飲食店の売上向上施策を考えよ）", "f": []}, {"s": 0, "c": "その他", "q": "最近気になるニュースや社会問題は？", "f": []}, {"s": 1, "c": "パーソナリティ", "q": "どのような時にやりがいを感じるか？その理由も", "f": []}, {"s": 1, "c": "その他", "q": "就活はいつから始めた？いつまでに終わらせたいか？", "f": []}, {"s": 1, "c": "パーソナリティ", "q": "学生と社会人の違いは何だと思うか？", "f": []}, {"s": 1, "c": "その他", "q": "何か質問はありますか？（逆質問）", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "将来やりたいこと（なりたい姿）を教えてください。その理由も", "f": []}, {"s": 1, "c": "その他", "q": "最後に何か伝えたいことはあります？", "f": []}];
+/* 質問リスト（s=重要度の★の数、c=分類、f=深掘り質問、t=「30秒/1分」指定あり）。★の多い順に、同じ★の中ではランダムに出す */
+const QBANK=[{"s": 3, "c": "ガクチカ", "q": "学生時代頑張ったことは？", "f": [{"s": 2, "q": "なぜそれに取り組もうと思ったのか、きっかけや動機は？"}, {"s": 2, "q": "所属していた団体の規模は？"}, {"s": 2, "q": "チームの中でのあなたの役割は？"}, {"s": 2, "q": "取り組みの中にはどのような課題があったか？"}, {"s": 1, "q": "なぜそれが課題であると考えたのか？"}, {"s": 1, "q": "その課題が発生していた原因は？"}, {"s": 2, "q": "原因に対してどのように行動し、どのような結果が出たか？"}, {"s": 1, "q": "何がモチベーションで続けられたのか？"}, {"s": 1, "q": "その取り組みを通して学んだこと、成長したことは?"}, {"s": 1, "q": "その取り組みで培ったものを弊社にどうやって活かすか？"}, {"s": 0, "q": "その取り組みの中で一番挑戦したことは？"}, {"s": 2, "q": "取り組みの中で最も困難だったことは？"}, {"s": 2, "q": "それをどう乗り越えた？"}, {"s": 0, "q": "その取り組みでの工夫の他に、どんな工夫ができそうか？"}, {"s": 0, "q": "その取り組みの中での失敗や後悔していることは？"}, {"s": 0, "q": "何がいけなかったのか？"}, {"s": 0, "q": "今ならそれをどう解決する？"}], "t": 1}, {"s": 3, "c": "学業・インターン", "q": "学業で力を入れたことを教えてください", "f": [], "t": 1}, {"s": 2, "c": "学業・インターン", "q": "ゼミや研究で取り組んでいたことを教えてください", "f": [{"s": 1, "q": "その取り組み背景、目的を説明してください"}, {"s": 1, "q": "なぜそれに取り組もうと思ったのか？"}, {"s": 0, "q": "そのゼミや研究のゴールは？"}, {"s": 1, "q": "その取り組みの成果はどのような面で社会の役に立つか？"}, {"s": 1, "q": "その取り組みの中で最も困難だったことは？"}, {"s": 0, "q": "困難なことに対し、どう解決した、またはする予定？"}, {"s": 1, "q": "ゼミや研究でどんなことを培った？"}, {"s": 1, "q": "その内容をどう弊社に活かす？"}], "t": 1}, {"s": 0, "c": "学業・インターン", "q": "なぜその大学や大学院を選んだのか？", "f": []}, {"s": 0, "c": "学業・インターン", "q": "なぜその学部や学科を選んだのか？", "f": []}, {"s": 1, "c": "学業・インターン", "q": "なぜそのゼミや研究室を選んだのか？", "f": []}, {"s": 2, "c": "学業・インターン", "q": "サマーインターンは何社行ったか？どこに行ったか？", "f": []}, {"s": 2, "c": "学業・インターン", "q": "インターンでどんなフィードバックを受けたか？", "f": []}, {"s": 1, "c": "学業・インターン", "q": "なぜ院や博士に行かずに就職なのか？（理系）", "f": []}, {"s": 1, "c": "学業・インターン", "q": "OB・OG訪問はしたか？印象に残った話は？", "f": []}, {"s": 2, "c": "ガクチカ", "q": "他に力を入れたことは？", "f": []}, {"s": 2, "c": "ガクチカ", "q": "チームで何かを成し遂げた経験は？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "就活の軸は？（1〜3つ）", "f": [{"s": 2, "q": "それぞれの理由は？"}, {"s": 2, "q": "この業界のどこと合致していると考えているか？"}]}, {"s": 3, "c": "パーソナリティ", "q": "自己紹介をしてください", "f": [], "t": 1}, {"s": 3, "c": "志望動機・企業", "q": "この業界を志望しているのはなぜか？", "f": [{"s": 1, "q": "この業界に興味を持ったきっかけは？"}, {"s": 2, "q": "他業界ではダメな理由は？"}], "t": 1}, {"s": 1, "c": "パーソナリティ", "q": "趣味や特技を教えてください", "f": []}, {"s": 3, "c": "パーソナリティ", "q": "自己PRをしてください", "f": [], "t": 1}, {"s": 3, "c": "パーソナリティ", "q": "強みは？（1〜3つ）", "f": [{"s": 3, "q": "その強みを発揮したエピソードは？"}, {"s": 2, "q": "他にその強みを発揮したエピソードはあるか？"}, {"s": 2, "q": "その強みをどう弊社に活かす？"}]}, {"s": 2, "c": "志望動機・企業", "q": "この業界の課題は何だと思うか？今後どうなると思うか？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "弊社を志望しているのはなぜか？", "f": [{"s": 1, "q": "弊社を知ったきっかけは？何に興味を持ったか？"}, {"s": 2, "q": "他社ではダメな理由は？"}], "t": 1}, {"s": 3, "c": "パーソナリティ", "q": "弱みは？（1〜3つ）", "f": [{"s": 2, "q": "その弱みが露呈したエピソードは？"}, {"s": 1, "q": "その弱みはどう克服しようと意識しているか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "弊社でどのような活躍ができるか？", "f": []}, {"s": 1, "c": "志望動機・企業", "q": "弊社でのキャリアプランは？（3年、5年、10年後など）", "f": [{"s": 0, "q": "それを達成するためにやろうと思っていることは？"}]}, {"s": 1, "c": "パーソナリティ", "q": "周りからはどんな人と言われることが多いか？", "f": [{"s": 0, "q": "なぜそう思われていると考えるか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "入社後にやりたい仕事は？その理由も", "f": [{"s": 1, "q": "希望の勤務地や職種や部署が叶わなくても大丈夫か？"}, {"s": 0, "q": "転勤や海外駐在は可能か？"}]}, {"s": 0, "c": "パーソナリティ", "q": "他人と意見が食い違った時、どう対処するか？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "人とコミュニケーションを取るときに気を付けていることは？", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "他社の選考状況は？", "f": [{"s": 1, "q": "他の業界はなぜ受けているのか？"}]}, {"s": 2, "c": "パーソナリティ", "q": "小学生の頃から今までどんな人だったか？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "自分の性格を端的に表してください。その理由も", "f": []}, {"s": 3, "c": "志望動機・企業", "q": "内定が出たら就活は終えるか？複数内定なら何を基準に決めるか？", "f": [{"s": 1, "q": "各社の志望順位は？"}]}, {"s": 2, "c": "パーソナリティ", "q": "モチベーションの源泉は？その理由も", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "どんな時にストレスを感じるか？", "f": [{"s": 0, "q": "ストレスの対処法は？"}]}, {"s": 3, "c": "志望動機・企業", "q": "弊社の志望度は？", "f": []}, {"s": 2, "c": "志望動機・企業", "q": "弊社の弱みは何だと思うか？", "f": [{"s": 2, "q": "その改善方法は何だと思うか？"}]}, {"s": 0, "c": "パーソナリティ", "q": "優秀だと思う人はどのような人か？", "f": []}, {"s": 0, "c": "パーソナリティ", "q": "どのような人が苦手か？", "f": [{"s": 0, "q": "そういった人にはどう対処するか？"}]}, {"s": 2, "c": "志望動機・企業", "q": "弊社の強みは何だと思うか？", "f": []}, {"s": 1, "c": "志望動機・企業", "q": "弊社のサービスや製品についてどう思うか？好きな製品など", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "リーダーシップを発揮した経験は？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "どんな職場環境が自分に合うと思うか？", "f": []}, {"s": 0, "c": "志望動機・企業", "q": "これまで会った弊社の社員にどんな印象を持ったか？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "チームや組織の中ではどういう立ち位置になることが多いか？", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "挫折経験を教えてください", "f": [{"s": 1, "q": "挫折をどう乗り越えたか？"}, {"s": 1, "q": "挫折から何を学んだか？"}]}, {"s": 2, "c": "その他", "q": "ケース面接形式の質問（例：飲食店の売上向上施策を考えよ）", "f": []}, {"s": 0, "c": "その他", "q": "最近気になるニュースや社会問題は？", "f": []}, {"s": 1, "c": "パーソナリティ", "q": "どのような時にやりがいを感じるか？その理由も", "f": []}, {"s": 1, "c": "その他", "q": "就活はいつから始めた？いつまでに終わらせたいか？", "f": []}, {"s": 1, "c": "パーソナリティ", "q": "学生と社会人の違いは何だと思うか？", "f": []}, {"s": 1, "c": "その他", "q": "何か質問はありますか？（逆質問）", "f": []}, {"s": 2, "c": "パーソナリティ", "q": "将来やりたいこと（なりたい姿）を教えてください。その理由も", "f": []}, {"s": 1, "c": "その他", "q": "最後に何か伝えたいことはあります？", "f": []}];
 
 /* ---- 面接官 ---- */
 const LV=[
  {n:1,name:'やさしい人事',who:'佐藤',hair:'#4a3020',hs:'bob',glasses:false,tie:'#e58aa0',suit:'#58627a',skin:'#f3cfae',bg:'#e7efe9',bgd:'#1d2a24',mA:'smile',mB:'smile',nod:true,gap:[17,22],voice:{rate:1.0,pitch:1.05},
-  opener:'ありがとうございます。少し詳しく聞かせてくださいね。',
+  opener:'ありがとうございます。では、本題に入りますね。',
   lines:['いいですね。それで、どうなりましたか？','具体的に教えてもらえますか？','そのとき、どう感じましたか？','なるほど。工夫した点はありますか？','周りの人はどう反応していましたか？']},
  {n:2,name:'ふつうの面接官',who:'田中',hair:'#2a2a2a',hs:'short',glasses:false,tie:'#3d6fd1',suit:'#3b4252',skin:'#f1c9a5',bg:'#e6ecf4',bgd:'#1b2230',mA:'smile',mB:'neutral',nod:true,gap:[13,17],voice:{rate:1.0,pitch:1.0},
-  opener:'わかりました。では、もう少し掘り下げます。',
+  opener:'ありがとうございます。それでは本題です。',
   lines:['具体的に、数字で言うとどれくらいですか？','なぜそうしたんですか？','他の選択肢はなかったんですか？','それで、結果はどうなりました？','あなた自身の役割は何でしたか？']},
  {n:3,name:'鋭い役員',who:'高木',hair:'#9a9a9a',hs:'exec',glasses:true,tie:'#7a3fb0',suit:'#2e3140',skin:'#eac0a0',bg:'#ece8f3',bgd:'#231e2e',mA:'neutral',mB:'stern',nod:false,gap:[10,14],voice:{rate:1.03,pitch:0.95},
-  opener:'なるほど。いくつか確認させてください。',
+  opener:'わかりました。では本題に入ります。',
   lines:['つまり、結論は何ですか？','それはあなたじゃなくてもできますよね？','再現性はありますか？','それ、当社でどう活きるんですか？','なぜそう言い切れるんですか？']},
  {n:4,name:'圧迫ぎみの面接官',who:'黒川',hair:'#1c1c1c',hs:'side',glasses:false,tie:'#c4572a',suit:'#25272e',skin:'#e6b892',bg:'#f4e9e2',bgd:'#2d1f19',mA:'neutral',mB:'stern',nod:false,gap:[8,11],voice:{rate:1.06,pitch:0.93},
-  opener:'…ふーん。それ、普通ですよね。',
+  opener:'はい。じゃあ本題いきます。',
   lines:['話が長いです。一言でお願いします。','本当にそう思ってます？','で、何が言いたいんですか？','それって失敗じゃないですか？','他の学生も同じこと言ってましたよ。'],last10:'残り10秒です。'},
  {n:5,name:'圧迫面接官',who:'鬼塚',hair:'#0e0e0e',hs:'slick',glasses:true,tie:'#b0262b',suit:'#1a1b20',skin:'#e0ad86',bg:'#f6e3e3',bgd:'#2e1718',mA:'neutral',mB:'angry',nod:false,gap:[6,9],voice:{rate:1.1,pitch:0.9},
-  opener:'…で？',
+  opener:'…はい。雑談はもういいです。本題。',
   lines:['全然伝わってこないですね。','はい、もういいです。…いや、続けてください。','それ、うちじゃなくていいですよね？','時間ないので早くしてもらえます？','今の話、自分で何点だと思います？','それ、本気で言ってます？'],last10:'あと10秒。結論だけどうぞ。'}
 ];
+/* 雑談（ここで普段のあなたを測る） */
+const SMALL=['今日はどうやってここまで来られましたか？','今朝は何を食べてきましたか？','最近ハマっていることはありますか？','この週末は何をして過ごしましたか？','最近うれしかったことは何ですか？','休みの日はどう過ごすことが多いですか？','最近見て面白かった動画や番組はありますか？'];
+const SMALL_FU=['へえ、そうなんですね。もう少し聞かせてください。','なるほど。それで、どうでした？','いいですね。ほかには何かありますか？'];
 const HAIR={
  bob:'M56 104 Q48 38 100 34 Q152 38 144 104 L136 104 Q134 62 100 58 Q66 62 64 104Z',
  short:'M62 82 Q58 40 100 37 Q142 40 138 82 Q130 58 100 56 Q72 56 62 82Z',
@@ -481,8 +654,8 @@ const HAIR={
 };
 const BROW={smile:['M78 74 Q87 68 95 72','M105 72 Q113 68 122 74'],neutral:['M78 73 L95 73','M105 73 L122 73'],stern:['M78 70 L95 76','M105 76 L122 70'],angry:['M77 67 L96 78','M104 78 L123 67']};
 const MOUTH={smile:'M87 110 Q100 121 113 110',neutral:'M89 114 L111 114',stern:'M89 116 Q100 111 111 116',angry:'M87 118 Q100 108 113 118'};
-function face(lv,mood,big){
-  const L=LV[lv-1],br=BROW[mood];
+function face(lv,mood,big,o){
+  o=o||{};const L=LV[lv-1],br=BROW[mood],lx=o.look?3:0,ly=o.look?4:0;
   return`<svg viewBox="0 0 200 200" ${big?'class="big"':''} aria-hidden="true"><g class="${L.nod&&big&&mood==='smile'?'nod':''}">
   <path d="M30 200 Q34 150 100 146 Q166 150 170 200Z" fill="${L.suit}"/>
   <path d="M84 148 L100 176 L116 148Z" fill="#fff"/><path d="M96 152 L104 152 L106 182 L100 192 L94 182Z" fill="${L.tie}"/>
@@ -491,11 +664,12 @@ function face(lv,mood,big){
   <ellipse cx="100" cy="88" rx="39" ry="46" fill="${L.skin}"/>
   <path d="${HAIR[L.hs]}" fill="${L.hair}"/>
   <path d="${br[0]}" stroke="#2a2018" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="${br[1]}" stroke="#2a2018" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-  <ellipse cx="87" cy="88" rx="3.6" ry="${mood==='smile'?3:4.2}" fill="#1d1712"/><ellipse cx="113" cy="88" rx="3.6" ry="${mood==='smile'?3:4.2}" fill="#1d1712"/>
+  <ellipse cx="${87+lx}" cy="${88+ly}" rx="3.6" ry="${mood==='smile'?3:4.2}" fill="#1d1712"/><ellipse cx="${113+lx}" cy="${88+ly}" rx="3.6" ry="${mood==='smile'?3:4.2}" fill="#1d1712"/>
   ${L.glasses?'<rect x="74" y="78" width="25" height="19" rx="6" fill="none" stroke="#222" stroke-width="2.4"/><rect x="101" y="78" width="25" height="19" rx="6" fill="none" stroke="#222" stroke-width="2.4"/><path d="M99 86 L101 86" stroke="#222" stroke-width="2.4"/>':''}
   <path d="M98 92 Q96 102 101 103" stroke="#b98a68" stroke-width="2" fill="none" stroke-linecap="round"/>
   <path class="m" d="${MOUTH[mood]}" stroke="#6e2f2a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
   <ellipse class="mo" cx="100" cy="114" rx="8" ry="6" fill="#6e2f2a"/>
+  ${o.arms?`<path d="M28 200 Q48 158 142 164 Q156 171 148 187 Q92 181 44 200Z" fill="${L.suit}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><path d="M172 200 Q152 158 58 164 Q44 171 52 187 Q108 181 156 200Z" fill="${L.suit}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><ellipse cx="148" cy="175" rx="9" ry="8" fill="${L.skin}"/><ellipse cx="52" cy="175" rx="9" ry="8" fill="${L.skin}"/>`:''}
   ${mood==='smile'?'<ellipse cx="76" cy="104" rx="7" ry="4" fill="#f08c8c" opacity=".35"/><ellipse cx="124" cy="104" rx="7" ry="4" fill="#f08c8c" opacity=".35"/>':''}
   </g></svg>`;
 }
@@ -508,7 +682,7 @@ try{const s=JSON.parse(localStorage.getItem(KEY));if(s)DB=Object.assign(DB,s)}ca
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 /* 質問：リスト全部（★の多い順）＋自分で追加した質問 */
 const QSORT=[...QBANK].sort((a,b)=>b.s-a.s);
-const allQ=()=>QSORT.map(x=>({s:x.s,c:x.c,q:x.q})).concat((DB.customQ||[]).map(q=>({s:null,c:'自分で追加',q})));
+const allQ=()=>QSORT.map(x=>({s:x.s,c:x.c,q:x.q,t:x.t})).concat((DB.customQ||[]).map(q=>({s:null,c:'自分で追加',q})));
 /* 範囲の中から、★の多い質問ほど出やすく選ぶ。直近に出た質問はしばらく出さない */
 const pool=()=>allQ().filter(x=>DB.qcat==='すべて'||x.c===DB.qcat);
 function pickQ(){let p=pool();if(!p.length)p=allQ();
@@ -521,7 +695,7 @@ let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===id));
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
-  $('.tabs').style.display=id==='rec'?'none':'';window.scrollTo(0,0);if(id==='history')renderHistory();if(id==='home')renderHome()}
+  $('.tabs').style.display=(id==='rec'||id==='drillRun')?'none':'';window.scrollTo(0,0);if(id==='history')renderHistory();if(id==='drill')renderDrills();if(id==='home')renderHome()}
 const fmtDate=t=>{const d=new Date(t);return`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
 const fmt=(v,d=0)=>v==null||!isFinite(v)?'—':v.toFixed(d);
 const sgn=(v,d=0)=>(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d);
@@ -600,7 +774,7 @@ function visLoop(){
       const a=lm[33],b=lm[263],n=lm[1],ed=Math.hypot(a.x-b.x,a.y-b.y)||0.1,yaw=(n.x-(a.x+b.x)/2)/ed,g=k=>bs[k]||0;
       const blink=(g('eyeBlinkLeft')+g('eyeBlinkRight'))/2;
       const h=Math.max((g('eyeLookOutLeft')+g('eyeLookInRight'))/2,(g('eyeLookInLeft')+g('eyeLookOutRight'))/2),up=(g('eyeLookUpLeft')+g('eyeLookUpRight'))/2,dn=(g('eyeLookDownLeft')+g('eyeLookDownRight'))/2;
-      Object.assign(smp,{face:true,blink,gaze:blink>0.5?null:Math.max(h,up,Math.abs(yaw)*2),down:blink>0.5?null:dn,nx:n.x,ny:n.y,ed});
+      Object.assign(smp,{face:true,blink,tense:((g('browDownLeft')+g('browDownRight'))/2+(g('mouthPressLeft')+g('mouthPressRight'))/2+(g('mouthStretchLeft')+g('mouthStretchRight'))/2)/3-0.5*(g('mouthSmileLeft')+g('mouthSmileRight'))/2,gaze:blink>0.5?null:Math.max(h,up,Math.abs(yaw)*2),down:blink>0.5?null:dn,nx:n.x,ny:n.y,ed});
     }
     R.vis.push(smp);
   }
@@ -621,7 +795,7 @@ function readDb(){
 }
 function prep(big,small){$('#prep').classList.add('on');$('#prepBig').textContent=big;$('#prepSmall').textContent=small}
 async function measureNoise(ms){const a=[],t0=performance.now();while(performance.now()-t0<ms){a.push(readDb());await sleep(30)}return median(a)}
-function setFace(mood){R.mood=mood;$('#bigFace').innerHTML=face(R.lv,mood,true)}
+function setFace(mood){R.mood=mood;$('#bigFace').innerHTML=face(R.lv,mood,true,{arms:R.arms,look:R.look})}
 /* 端末でいちばん自然な日本語の声を選ぶ（高品質版・Google音声を優先） */
 function jaVoices(){try{return speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang))}catch(e){return[]}}
 function voiceRank(v){const n=v.name;let r=0;if(/Premium|プレミアム/i.test(n))r+=6;if(/Enhanced|拡張|高品質|Neural|Natural/i.test(n))r+=5;if(/Google/i.test(n))r+=3;if(/Kyoko|O-ren|Otoya|Hattori|Nanami|Keita/i.test(n))r+=2;if(/Compact|コンパクト/i.test(n))r-=3;return r}
@@ -632,7 +806,7 @@ function renderVoices(){const sel=$('#voiceSel');if(!sel)return;const vs=[...jaV
 
 /* 面接官がしゃべる。声の間は計測・文字起こしを止める */
 function say(line,hit){
-  const b=$('#bubble');b.textContent=line;b.classList.toggle('hit',!!hit);
+  const b=$('#bubble');b.textContent=line;b.classList.toggle('hit',!!hit);R.lastLine=line;clearTimeout(R.flashT);
   const st=$('#stage');
   return new Promise(res=>{
     const done=()=>{if(R.sayDone)return;R.sayDone=true;st.classList.remove('talk');R.ttsBusy=false;
@@ -650,7 +824,7 @@ function beep(){try{const o=R.ac.createOscillator(),g=R.ac.createGain();o.freque
 
 async function begin(){
   if(R.running)return;
-  R.lv=DB.lv;R.q=pickQ().q;DB.recent=(DB.recent||[]).concat(R.q).slice(-20);save();R.fu=[]; /* 割り込みは面接官のセリフ */const L=LV[R.lv-1];
+  R.lv=DB.lv;R.qObj=pickQ();R.q=R.qObj.q;R.dur=R.qObj.t?(Math.random()<0.5?30:60):60;R.small=SMALL[Math.floor(Math.random()*SMALL.length)];DB.recent=(DB.recent||[]).concat(R.q).slice(-20);save();R.fu=[]; /* 割り込みは面接官のセリフ */const L=LV[R.lv-1];
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('このブラウザではマイクを使えません。https のページを Safari / Chrome で開いてください。');return}
   const AUD={echoCancellation:false,noiseSuppression:false,autoGainControl:false},wantCam=DB.cam!==false;
   try{R.stream=await navigator.mediaDevices.getUserMedia({audio:AUD,video:wantCam?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
@@ -671,15 +845,15 @@ async function begin(){
     R.sp.onaudioprocess=e=>{if(R.running&&R.pcmLen<R.sr*75){const d=new Float32Array(e.inputBuffer.getChannelData(0));R.pcm.push(d);R.pcmLen+=d.length}};
     src.connect(R.sp);R.sp.connect(z);z.connect(R.ac.destination)}catch(e){R.sp=null}
   if(DB.tts&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
-  Object.assign(R,{frames:[],hr:[],text:'',interim:'',intr:[],excludeUntil:0,lastIntr:-1,phase:'base',baseStats:null,switchText:'',live:[],fillerTimes:[],lastFill:0,lastVoiced:0,said10:false,saidOpener:false,lastSay:0,lastSayEnd:0,lastLive:0,ttsBusy:false});
+  Object.assign(R,{frames:[],hr:[],text:'',interim:'',intr:[],excludeUntil:0,lastIntr:-1,phase:'base',baseStats:null,switchText:'',live:[],fillerTimes:[],lastFill:0,lastVoiced:0,said10:false,marks:[],finals:[],split:null,pressStart:null,pressEnd:null,smallFu:0,react:0,arms:false,look:false,sfxUntil:0,lastTag:0,baseTense:null,saidOpener:false,lastSay:0,lastSayEnd:0,lastLive:0,ttsBusy:false});
   $('#stage').style.setProperty('--lvbg',lvBg(R.lv));$('#stage').style.background=lvBg(R.lv);
   setFace(L.mA);$('#bubble').textContent='';$('#bubble').classList.remove('hit');
   $('#qmini').textContent='質問は面接官が読み上げます';$('#pa').style.width='0';$('#pb').style.width='0';
-  $('#phaseLabel').textContent='基準を測っています';$('#clock').textContent=mmss(BASE_SEC);
-  setNeedle(null);$('#cause').innerHTML='<em>最初の20秒であなたの「普段」を測ります</em>';
+  $('#phaseLabel').textContent='雑談：普段のあなたを測っています';$('#clock').textContent=mmss(BASE_SEC);
+  setNeedle(null);$('#cause').innerHTML='<em>最初の20秒の雑談で、あなたの「普段」を測ります</em>';
   $('#stopBtn').textContent='やめる';
   R.vis=[];R.vframes=[];R.cap=document.createElement('canvas');
-  $('#selfBox').hidden=!R.camOn;$('#stage').classList.toggle('cam',R.camOn);
+  $('#tags').innerHTML='';$('#tagsAlt').innerHTML='';$('#selfBox').hidden=!R.camOn;$('#stage').classList.toggle('cam',R.camOn);
   show('rec');
   if(R.camOn){const v=$('#selfView');v.srcObject=new MediaStream(R.stream.getVideoTracks());try{await v.play()}catch(e){}
     if(!FACE){prep('準備中','顔の読み取りを準備しています（初回は数秒かかります）');
@@ -688,8 +862,8 @@ async function begin(){
   const noise=await measureNoise(1500);R.thr=Math.max(noise+10,-58);
   $('#prep').classList.remove('on');
   R.cancelled=false;
-  await say(`${L.who}です。よろしくお願いします。では、${R.q}`);
-  $('#qmini').textContent='質問：'+R.q;
+  $('#qmini').textContent='最初は雑談です';
+  await say(`${L.who}です。よろしくお願いします。${R.lv>=4?'':'まずは少し雑談しましょう。'}${R.small}`);
   if(R.cancelled)return;
   R.t0=performance.now();R.running=true;
   startRec();
@@ -700,35 +874,78 @@ function tick(){
   const t=(performance.now()-R.t0)/1000,L=LV[R.lv-1];
   const db=readDb(),v=db>R.thr;
   const p=v&&R.frames.length%2===0?detectPitch(R.buf,R.ac.sampleRate):0;
-  const x=t<R.excludeUntil||R.ttsBusy;
+  const x=t<R.excludeUntil||t<R.sfxUntil||R.ttsBusy;
   R.frames.push({t,db,v,p,x});
   if(v&&!x)R.lastVoiced=t;
   if(HR.live&&Date.now()-HR.last>5000){HR.live=null;updHr()}
+  if(t-R.lastTag>=0.5){R.lastTag=t;liveTags(t)}
   if(R.phase==='base'){
     $('#clock').textContent=mmss(Math.max(0,BASE_SEC-t));$('#pa').style.width=Math.min(100,t/BASE_SEC*100)+'%';
-    if(t>=BASE_SEC)switchPhase(t);
+    const sil=R.ttsBusy?0:t-Math.max(R.lastVoiced,R.lastSayEnd||0);
+    if(t>=BASE_SEC){if(canTalk(t))askMain(t)}                       /* 20秒たって話の切れ目で本題へ */
+    else if(sil>=3.5&&t<BASE_SEC-4&&(R.smallFu||0)<2&&!R.ttsBusy){    /* 雑談が途切れたら軽く促す */
+      R.smallFu=(R.smallFu||0)+1;speakNow(t,SMALL_FU[(R.smallFu-1)%SMALL_FU.length])}
+  }else if(R.pressStart==null){
+    $('#clock').textContent=mmss(R.dur);
   }else{
-    $('#clock').textContent=mmss(Math.max(0,TOTAL_SEC-t));$('#pb').style.width=Math.min(100,(t-BASE_SEC)/(TOTAL_SEC-BASE_SEC)*100)+'%';
+    const ps=R.pressStart,pe=R.pressEnd;
+    $('#clock').textContent=mmss(Math.max(0,pe-t));$('#pb').style.width=Math.min(100,(t-ps)/R.dur*100)+'%';
     if(t-R.lastLive>=0.5){R.lastLive=t;updLive(t)}
-    if(!R.saidOpener){if(canTalk(t)){R.saidOpener=true;speakNow(t,L.opener);R.nextIntr=t+rand(...L.gap)}}
-    else if(L.last10&&!R.said10&&t>=TOTAL_SEC-10){if(canTalk(t)){R.said10=true;speakNow(t,L.last10)}}
-    else if(t>=R.nextIntr&&canTalk(t)){interrupt(t);R.nextIntr=t+rand(...L.gap)}
-    if(t>=BASE_SEC+10)$('#stopBtn').textContent='答え終わった';
+    reactSilence(t);
+    if(L.last10&&!R.said10&&t>=pe-10&&t<pe-5){if(canTalk(t)){R.said10=true;speakNow(t,L.last10)}}
+    else if(t>=R.nextIntr&&t<pe-6&&canTalk(t)){interrupt(t);R.nextIntr=t+rand(...L.gap)}
+    if(t>=ps+10)$('#stopBtn').textContent='答え終わった';
+    if(t>=pe)finish();
   }
-  if(t>=TOTAL_SEC)finish();
 }
-function switchPhase(t){
-  const L=LV[R.lv-1];R.phase='press';
+/* 雑談が終わったら本題の質問。ここまでを「普段」とする */
+function askMain(t){
+  const L=LV[R.lv-1];R.phase='press';R.split=t;
   R.switchText=R.text+R.interim;
-  R.baseStats=analyze(R.frames.filter(f=>f.t<BASE_SEC),R.switchText,R.hr.filter(h=>h.t<BASE_SEC).map(h=>h.bpm));
-  if(R.baseStats.ok)R.baseStats.vis=analyzeVis(R.vis.filter(v=>v.t<BASE_SEC));
-  setFace(L.mB);$('#phaseLabel').textContent='本番：圧がかかっています';
+  R.baseStats=analyze(R.frames.filter(f=>f.t<t),R.switchText,R.hr.filter(h=>h.t<t).map(h=>h.bpm));
+  if(R.baseStats.ok)R.baseStats.vis=analyzeVis(R.vis.filter(v=>v.t<t));
+  {const f=R.vis.filter(v=>v.t<t&&v.face&&v.tense!=null);R.baseTense=f.length>=20?mean(f.map(v=>v.tense)):null}
+  $('#stage').style.setProperty('--lvbg',dark()?'#2a1416':'#f3d6d6');
+  setFace(L.mB);$('#phaseLabel').textContent='本題：圧がかかっています';
   $('#stage').style.background=dark()?'#2a1416':'#f3d6d6';
-  R.saidOpener=false;R.nextIntr=Infinity;
-  if(!R.baseStats.ok)$('#cause').innerHTML='<em>最初の20秒で声があまり拾えませんでした。このまま話し続けてください</em>';
+  R.nextIntr=Infinity;R.pressStart=null;
+  const lim=R.qObj.t?(R.dur===30?'30秒でお願いします。':'1分でお願いします。'):'';
+  const line=`${L.opener}${R.q}${lim?'。'+lim:''}`.replace('？。','？');
+  const mk={t,line:R.q,kind:'q'};R.marks.push(mk);R.intr.push({t,line});R.lastSay=t;
+  say(line,true).then(()=>{const e=(performance.now()-R.t0)/1000;mk.end=e;R.lastSayEnd=e;R.pressStart=e;R.pressEnd=e+R.dur;R.nextIntr=e+rand(...L.gap);
+    $('#qmini').textContent='質問：'+R.q+(lim?`（${R.dur===30?'30秒':'1分'}）`:'')});
+  if(!R.baseStats.ok)$('#cause').innerHTML='<em>雑談で声があまり拾えませんでした。このまま話し続けてください</em>';
+}
+/* 黙ったときの面接官の反応（レベルが高いほど早く、きつく） */
+const REACT=[[[4,'calm']],[[3.5,'look'],[5,'pen']],[[2.5,'pen'],[4,'sigh']],[[2.5,'pen'],[3.5,'sigh'],[4.5,'arms']],[[2,'tap'],[3,'sigh'],[4,'arms']]];
+function sfx(kind){
+  const ac=R.ac;if(!ac||ac.state==='closed')return;const now=ac.currentTime;
+  const noise=(dur,f,q,peak,at=0,type='bandpass')=>{const n=Math.floor(ac.sampleRate*dur),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+    const src=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;fl.type=type;fl.frequency.value=f;fl.Q.value=q;
+    g.gain.setValueAtTime(0,now+at);g.gain.linearRampToValueAtTime(peak,now+at+dur*0.3);g.gain.linearRampToValueAtTime(0,now+at+dur);src.connect(fl).connect(g).connect(ac.destination);src.start(now+at)};
+  const knock=(at,f=140,peak=0.5)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,now+at);o.frequency.exponentialRampToValueAtTime(60,now+at+0.08);
+    g.gain.setValueAtTime(peak,now+at);g.gain.exponentialRampToValueAtTime(0.001,now+at+0.1);o.connect(g).connect(ac.destination);o.start(now+at);o.stop(now+at+0.12);noise(0.03,2500,1,0.25,at,'highpass')};
+  if(kind==='sigh'){noise(1.1,500,0.7,0.35)}
+  if(kind==='pen'){knock(0,180,0.4);knock(0.09,120,0.3)}
+  if(kind==='tap'){[0,0.28,0.56,0.84].forEach(a=>knock(a,220,0.35))}
+}
+function flashBubble(txt){const b=$('#bubble'),prev=R.lastLine||'',cls=true;b.innerHTML=`<em style="font-style:normal;color:var(--mute)">${esc(txt)}</em>`;
+  clearTimeout(R.flashT);R.flashT=setTimeout(()=>{if(!R.ttsBusy){b.textContent=prev;b.classList.toggle('hit',cls)}},1900)}
+function reactSilence(t){
+  if(R.ttsBusy){return}
+  const sil=t-Math.max(R.lastVoiced,R.lastSayEnd||0);
+  if(sil<1){R.react=0;if(R.look){R.look=false;setFace(R.mood)}return}
+  const plan=REACT[R.lv-1];if(R.react>=plan.length||sil<plan[R.react][0])return;
+  const k=plan[R.react][1];R.react++;R.sfxUntil=t+1.3;
+  if(k==='calm'){speakNow(t,'ゆっくりで大丈夫ですよ。');return}
+  if(k==='look'){R.look=true;setFace(R.mood);flashBubble('（手元の資料に目を落とす）')}
+  if(k==='pen'){sfx('pen');flashBubble('（ペンを置く）')}
+  if(k==='sigh'){sfx('sigh');flashBubble('（はぁ…）')}
+  if(k==='tap'){sfx('tap');flashBubble('（ペンで机をトントン）')}
+  if(k==='arms'){R.arms=true;setFace(R.mood);flashBubble('（腕を組む）')}
 }
 /* 面接官は、あなたが話し終えて間が空いたときだけ話す */
-function speakNow(t,line){R.intr.push({t,line});R.lastSay=t;say(line,true).then(()=>{R.lastSayEnd=(performance.now()-R.t0)/1000})}
+function speakNow(t,line,kind){const m={t,line,kind:kind||'other'};R.marks.push(m);R.intr.push({t,line});R.lastSay=t;say(line,true).then(()=>{R.lastSayEnd=m.end=(performance.now()-R.t0)/1000})}
 function canTalk(t){
   if(R.ttsBusy)return false;
   const need=R.lv>=5?0.7:R.lv>=3?0.9:1.1;          /* 何秒黙ったら話し終えたとみなすか */
@@ -740,13 +957,42 @@ function interrupt(t){
   const L=LV[R.lv-1];let line;
   if(R.fu&&R.fu.length)line=R.fu.shift(); /* 質問リストの深掘りをリストの順で */
   else{let i;do{i=Math.floor(Math.random()*L.lines.length)}while(i===R.lastIntr&&L.lines.length>1);R.lastIntr=i;line=L.lines[i]}
-  speakNow(t,line);
+  speakNow(t,line,'intr');
+}
+/* 今の状態をラベルで出す（0.5秒ごと） */
+function liveTags(t){
+  const tags=[];
+  const quiet=R.ttsBusy||t<R.excludeUntil;
+  const sil=quiet?0:t-Math.max(R.lastVoiced,R.excludeUntil,R.lastSayEnd||0);
+  if(R.lastVoiced>0&&sil>=2)tags.push(`間が空いてる ${Math.floor(sil)}秒`);
+  if(R.vis&&R.vis.length){
+    const w10=R.vis.filter(v=>v.t>t-10&&v.face);
+    if(w10.length>=40){let n=0,cl=false;w10.forEach(v=>{if(!cl&&v.blink>0.5){cl=true;n++}else if(cl&&v.blink<0.3)cl=false});
+      const span=w10[w10.length-1].t-w10[0].t,rate=span>0?n/span*60:0,bv=R.baseStats&&R.baseStats.vis&&R.baseStats.vis.blinkPerMin;
+      if(rate>=Math.max(30,bv?bv*1.5:0))tags.push('瞬き多め')}
+    const w3=R.vis.filter(v=>v.t>t-3&&v.face);
+    if(w3.length>=10){
+      const te=mean(w3.filter(v=>v.tense!=null).map(v=>v.tense));
+      if(R.baseTense!=null?te>=R.baseTense+0.08:te>=0.25)tags.push('ひきつってる');
+      const g=w3.filter(v=>v.gaze!=null);if(g.length>=6&&g.filter(v=>v.gaze>0.5).length/g.length>=0.5)tags.push('目線が泳いでる');
+      const d=w3.filter(v=>v.down!=null);if(d.length>=6&&d.filter(v=>v.down>0.45).length/d.length>=0.5)tags.push('うつむいてる');
+    }else if(R.camOn&&FACE&&R.vis.filter(v=>v.t>t-3).length>=10)tags.push('顔が映ってない');
+  }
+  if(R.phase==='press'&&R.baseStats&&R.baseStats.ok){
+    const win=R.frames.filter(f=>f.t>t-6),vf=win.filter(f=>f.v&&!f.x),dt=win.length>2?(win[win.length-1].t-win[0].t)/(win.length-1):0.03,vs=vf.length*dt;
+    if(vs>=1.5&&R.baseStats.tempo&&countPeaks(win)/vs/R.baseStats.tempo>=1.2)tags.push('早口になってる');
+    const ps=vf.map(f=>f.p).filter(p=>p>0).map(p=>12*Math.log2(p/100));
+    if(ps.length>=5&&R.baseStats.pitchSt!=null&&median(ps)-R.baseStats.pitchSt>=2)tags.push('声が上ずってる');
+    if(R.fillerTimes.filter(x=>x>t-10).length>=2)tags.push('「えー」が多い');
+  }
+  const html=tags.length?tags.map(x=>`<span>${esc(x)}</span>`).join(''):(R.lastVoiced>0?'<span class="ok">落ち着いてる</span>':'');
+  $(R.camOn?'#tags':'#tagsAlt').innerHTML=html;
 }
 function updLive(t){
   if(!R.baseStats||!R.baseStats.ok)return;
   const win=R.frames.filter(f=>f.t>t-6);
   const quiet=R.ttsBusy||t<R.excludeUntil;
-  const curSil=quiet?0:Math.max(0,t-Math.max(R.lastVoiced,R.excludeUntil,BASE_SEC));
+  const curSil=quiet?0:Math.max(0,t-Math.max(R.lastVoiced,R.excludeUntil,R.pressStart||0));
   const fr=R.fillerTimes.filter(x=>x>t-10).length;
   const hrNow=HR.live&&R.baseStats.hrAvg?HR.live:null;
   const r=liveScore(win,R.baseStats,curSil,fr,hrNow,R.vis.filter(v=>v.t>t-4&&!v.x));
@@ -759,10 +1005,10 @@ function startRec(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;R.rec=null;R.recDead=false;
   if(!SR)return;
   const r=new SR();r.lang='ja-JP';r.continuous=true;r.interimResults=true;
-  r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal)R.text+=x[0].transcript;else it+=x[0].transcript}
+  r.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];if(x.isFinal){R.text+=x[0].transcript;R.finals.push({t:(performance.now()-R.t0)/1000,text:x[0].transcript})}else it+=x[0].transcript}
     R.interim=it;const n=countFillers(R.text+it).total;if(n>R.lastFill){const t=(performance.now()-R.t0)/1000;for(let k=R.lastFill;k<n;k++)R.fillerTimes.push(t)}R.lastFill=Math.max(R.lastFill,n)};
   r.onerror=e=>{if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error))R.recDead=true};
-  r.onend=()=>{if(R.interim){R.text+=R.interim;R.interim=''}R.recOn=false;if(R.running&&!R.recDead&&!R.ttsBusy){try{r.start();R.recOn=true}catch(e){}}};
+  r.onend=()=>{if(R.interim){R.text+=R.interim;R.finals.push({t:(performance.now()-R.t0)/1000,text:R.interim});R.interim=''}R.recOn=false;if(R.running&&!R.recDead&&!R.ttsBusy){try{r.start();R.recOn=true}catch(e){}}};
   try{r.start();R.rec=r;R.recOn=true}catch(e){}
 }
 function pauseRec(){if(R.rec&&R.recOn){try{R.rec.stop()}catch(e){}}}
@@ -778,7 +1024,7 @@ function cleanup(){
 }
 $('#stopBtn').addEventListener('click',()=>{
   const t=R.running?(performance.now()-R.t0)/1000:0;
-  if(!R.running||t<BASE_SEC+10){R.cancelled=true;cleanup();$('#prep').classList.remove('on');show('home');toast('面接をやめました');return}
+  if(!R.running||R.pressStart==null||t<R.pressStart+10){R.cancelled=true;cleanup();$('#prep').classList.remove('on');show('home');toast('面接をやめました');return}
   finish();
 });
 
@@ -788,16 +1034,23 @@ async function finish(){
   try{speechSynthesis.cancel()}catch(e){}
   prep('集計中','');await sleep(1000);
   cleanup();
+  if(R.interim){R.finals.push({t:(performance.now()-R.t0)/1000,text:R.interim})}
   const full=(R.text+R.interim).trim();
+  /* 面接官の質問ごとに、あなたの答えを切り分ける（面接官が話し終えた時点が区切り） */
+  const qm=R.marks.filter(m=>m.kind==='q'||m.kind==='intr'),edge=m=>m.end!=null?m.end:m.t+1.5;
+  const segs=qm.map((m,i)=>({q:m.line,kind:m.kind,fins:R.finals.filter(f=>f.t>edge(m)&&(i+1>=qm.length||f.t<=edge(qm[i+1]))).map(f=>f.text)}));
+  const smallF=qm.length?R.finals.filter(f=>f.t<=edge(qm[0])).map(f=>f.text):[];
+  const content=segs.length?analyzeContent(segs,smallF):null;
   const tA=R.switchText.trim(),tB=full.slice(R.switchText.length).trim();
-  const fA=R.frames.filter(f=>f.t<BASE_SEC),fB=R.frames.filter(f=>f.t>=BASE_SEC);
-  const mA=analyze(fA,tA,R.hr.filter(h=>h.t<BASE_SEC).map(h=>h.bpm));
-  const mB=analyze(fB,tB,R.hr.filter(h=>h.t>=BASE_SEC).map(h=>h.bpm));
-  if(mA.ok&&mB.ok){mA.vis=analyzeVis(R.vis.filter(v=>v.t<BASE_SEC));mB.vis=analyzeVis(R.vis.filter(v=>v.t>=BASE_SEC))}
+  const sp=R.split,ps=R.pressStart||sp;
+  const fA=R.frames.filter(f=>f.t<sp),fB=R.frames.filter(f=>f.t>=ps);
+  const mA=analyze(fA,tA,R.hr.filter(h=>h.t<sp).map(h=>h.bpm));
+  const mB=analyze(fB,tB,R.hr.filter(h=>h.t>=ps).map(h=>h.bpm));
+  if(mA.ok&&mB.ok){mA.vis=analyzeVis(R.vis.filter(v=>v.t<sp));mB.vis=analyzeVis(R.vis.filter(v=>v.t>=ps))}
   $('#prep').classList.remove('on');
-  if(!mA.ok||!mB.ok){renderFail(!mA.ok?'最初の20秒':'圧がかかってから');show('result');return}
+  if(!mA.ok||!mB.ok){renderFail(!mA.ok?'雑談':'本題');show('result');return}
   const c=compare(mA,mB),clear=c.overall<CLEAR_LINE;
-  const ses={id:Date.now().toString(36),date:Date.now(),lv:R.lv,q:R.q,overall:c.overall,items:c.items,worst:c.worst,clear,mA,mB,textA:tA.slice(0,1500),textB:tB.slice(0,2500),intr:R.intr.map(x=>x.line)};
+  const ses={id:Date.now().toString(36),date:Date.now(),lv:R.lv,q:R.q,dur:R.dur,small:R.small,overall:c.overall,items:c.items,worst:c.worst,clear,mA,mB,textA:tA.slice(0,1500),textB:tB.slice(0,2500),intr:R.intr.map(x=>x.line),content};
   const prevBest=DB.best[R.lv];
   DB.best[R.lv]=prevBest==null?c.overall:Math.min(prevBest,c.overall);
   DB.sessions.push(ses);save();
@@ -809,10 +1062,10 @@ function makeClips(){
   if(!R.pcm||!R.pcmLen)return null;
   const all=new Float32Array(R.pcmLen);let o=0;R.pcm.forEach(c=>{all.set(c,o);o+=c.length});R.pcm=null;
   const end=R.pcmLen/R.sr,cut=(a,b)=>all.slice(Math.max(0,Math.floor(a*R.sr)),Math.min(all.length,Math.floor(b*R.sr)));
-  let bs=2,bv=-1;for(let s=1;s<=BASE_SEC-5;s+=0.5){const n=R.frames.filter(f=>f.t>=s&&f.t<s+5&&f.v).length;if(n>bv){bv=n;bs=s}}
+  let bs=2,bv=-1;for(let s=1;s<=(R.split||BASE_SEC)-5;s+=0.5){const n=R.frames.filter(f=>f.t>=s&&f.t<s+5&&f.v).length;if(n>bv){bv=n;bs=s}}
   let peak=R.live.reduce((m,x)=>x.score>(m?m.score:-1)?x:m,null);
-  const wt=peak?peak.t:BASE_SEC+10;
-  const ws=Math.max(BASE_SEC,Math.min(wt-3.5,end-5)),we=Math.min(end,ws+5);
+  const P0=R.pressStart||R.split||BASE_SEC,wt=peak?peak.t:P0+10;
+  const ws=Math.max(P0,Math.min(wt-3.5,end-5)),we=Math.min(end,ws+5);
   const before=R.intr.filter(x=>x.t<=wt).pop();
   const vf=(a,b)=>(R.vframes||[]).filter(f=>f.t>=a&&f.t<b);
   const out={sr:R.sr,base:{a:bs,b:bs+5,pcm:cut(bs,bs+5),frames:vf(bs,bs+5)},worst:{a:ws,b:we,pcm:cut(ws,we),frames:vf(ws,we),score:peak?peak.score:null,line:before?before.line:null}};
@@ -836,6 +1089,112 @@ function play(c,btn){
 }
 let CLIPS=null;
 
+/* ---- 特訓 ---- */
+const DRILLS=[
+ {key:'conc',name:'結論ファースト',fix:'「結論が消えた」「最初から結論が後回し」に効く',desc:'質問に、最初のひと言で結論を言えるか。',limit:20},
+ {key:'ans',name:'聞かれたことに答える',fix:'「聞かれたことに答えていない」に効く',desc:'「数字で言うと？」「なぜ？」に、最初のひと言で答えられるか。',limit:15},
+ {key:'spec',name:'具体的に話す',fix:'「具体性が落ちた」に効く',desc:'数字や固有名詞を2つ以上入れ、「いろいろ」「頑張った」を使わずに話す。',limit:20},
+ {key:'len',name:'短く切る',fix:'「一文が長くなった」「話がループした」に効く',desc:'一文を短く切り、間を取りながら話せるか。',limit:25},
+ {key:'silence',name:'沈黙に強くなる',fix:'「沈黙」「いちばん長い沈黙」に効く',desc:'予想外の質問に、2秒以内に話し始められるか。',limit:15},
+ {key:'speed',name:'話す速さをキープ',fix:'「早口になった」「遅くなった」に効く',desc:'普段のペースから±15%以内で話せるか。',limit:20}
+];
+const SIL_Q=['あなたを動物に例えると何ですか？','最近いちばん怒ったことは何ですか？','10年後、何をしていると思いますか？','自分を一言で表すと何ですか？','人生でいちばんの失敗は何ですか？','友達からどんな人だと言われますか？','最近読んだ本で印象に残ったものは何ですか？','無人島に一つだけ持っていくなら何ですか？'];
+const PROBES=['それを数字で言うと、どれくらいですか？','なぜそうしたんですか？','それで、結果はどうなりましたか？','あなた自身の役割は何でしたか？','一言で言うと、何を学びましたか？','なぜそう言い切れるんですか？','何人くらいが関わっていましたか？'];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pickN=(a,n)=>shuffle([...a]).slice(0,n);
+/* 直近の面接から苦手を数える */
+function weakness(){
+  const S=DB.sessions.slice(-5),w={};const add=(k,n=1)=>w[k]=(w[k]||0)+n;
+  S.forEach(s=>{(s.content||[]).forEach(c=>{if(c.state!=='bad')return;({conc:'conc',ans:'ans',spec:'spec',len:'len',loop:'len'})[c.key]&&add(({conc:'conc',ans:'ans',spec:'spec',len:'len',loop:'len'})[c.key])});
+    (s.items||[]).forEach(i=>{if(i.score<50)return;if(i.key==='speed')add('speed');if(i.key==='pause'||i.key==='longest')add('silence')})});
+  return{w,n:S.length};
+}
+function renderDrills(){
+  const{w,n}=weakness(),D2=DB.drills||{};const order=[...DRILLS].sort((a,b)=>(w[b.key]||0)-(w[a.key]||0));
+  $('#drillList').innerHTML=(n?'':'<p class="note" style="margin:0 0 12px">面接を何回かやると、苦手に合う特訓に「おすすめ」が付きます。</p>')+order.map(d=>{const r=D2[d.key],k=w[d.key]||0;
+    return`<div class="card dcard ${k?'reco':''}"><div><h2>${esc(d.name)}${k?`<span class="badge2">おすすめ</span>`:''}</h2><p>${esc(d.desc)}</p>
+      <span class="rec2">${k?`直近${n}回の面接で${k}回つまずき・`:''}${esc(d.fix)}${r?`・ベスト ${r.best}/5（${r.runs.length}回）`:''}</span></div>
+      <button class="btn ${k?'red':'ghost'}" type="button" data-drill="${d.key}">始める</button></div>`}).join('');
+}
+$('#drillList').addEventListener('click',e=>{const b=e.target.closest('[data-drill]');if(b)startDrill(b.dataset.drill)});
+
+const DR={};
+async function startDrill(key){
+  if(R.running)return;const d=DRILLS.find(x=>x.key===key);
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('このブラウザではマイクを使えません。');return}
+  try{R.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){toast('マイクを使えませんでした。ブラウザの設定でマイクを許可してください。');return}
+  const AC=window.AudioContext||window.webkitAudioContext;R.ac=new AC();try{await R.ac.resume()}catch(e){}
+  R.an=R.ac.createAnalyser();R.an.fftSize=2048;R.ac.createMediaStreamSource(R.stream).connect(R.an);R.buf=new Float32Array(R.an.fftSize);
+  if(DB.tts&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+  Object.assign(R,{lv:3,mode:'drill',frames:[],hr:[],text:'',interim:'',finals:[],marks:[],intr:[],excludeUntil:0,lastVoiced:0,lastSayEnd:0,ttsBusy:false,camOn:false,vis:[],pcm:null,cancelled:false});
+  /* 速さの目標：これまでの雑談のペース（なければ1問目で測る） */
+  const past=DB.sessions.slice(-5).map(s=>s.mA&&s.mA.tempo).filter(Boolean);
+  Object.assign(DR,{key,d,i:-1,res:[],rd:null,target:past.length?mean(past):null,calib:key==='speed'&&!past.length,setup:key==='ans'});
+  const qs=key==='silence'?pickN(SIL_Q,5):key==='ans'?pickN(PROBES,5):pickN(QSORT.filter(x=>x.s>=2&&x.q.length<=30).map(x=>x.q),5);
+  DR.qs=(DR.setup?['まず、学生時代に頑張ったことを20秒くらいで話してください。']:DR.calib?['まずはいつもの調子で、最近あったことを話してください。']:[]).concat(qs);
+  $('#dName').textContent=d.name;$('#dFace').innerHTML=face(3,'neutral',false);$('#dFace').style.setProperty('--lvbg',lvBg(3));
+  $('#dFb').innerHTML='';$('#dLive').innerHTML='';$('#dNext').hidden=true;renderDots();
+  show('drillRun');
+  prep('しーっ','周りの音を測っています。1.5秒だけ静かにしてください');
+  const noise=await measureNoise(1500);R.thr=Math.max(noise+10,-58);$('#prep').classList.remove('on');
+  R.t0=performance.now();R.running=true;startRec();R.timer=setInterval(drillTick,30);
+  nextRound();
+}
+function renderDots(){const n=5,pre=(DR.setup||DR.calib)?1:0;$('#dDots').innerHTML=Array.from({length:n},(_,k)=>{const r=DR.res[k];return`<i class="${r?r.ok?'ok':'ng':''} ${DR.i-pre===k?'cur':''}"></i>`}).join('')}
+async function nextRound(){
+  DR.i++;$('#dNext').hidden=true;
+  if(DR.i>=DR.qs.length){finishDrill();return}
+  const q=DR.qs[DR.i],pre=(DR.setup||DR.calib)&&DR.i===0;
+  DR.rd={q,pre,start:null,first:null,ended:false,limit:pre?20:DR.d.limit};
+  renderDots();$('#dFb').innerHTML='';$('#dLive').innerHTML='';
+  $('#dPhase').textContent=pre?'準備（採点しません）':`${DR.i-((DR.setup||DR.calib)?1:0)+1}問目`;$('#dClock').textContent=mmss(DR.rd.limit);$('#dBar').style.width='0';
+  await say(q,true);if(!R.running)return;
+  DR.rd.start=(performance.now()-R.t0)/1000;
+}
+function drillTick(){
+  const t=(performance.now()-R.t0)/1000,db=readDb(),v=db>R.thr,x=R.ttsBusy||t<R.excludeUntil;
+  R.frames.push({t,db,v,p:0,x});if(v&&!x)R.lastVoiced=t;
+  const rd=DR.rd;if(!rd||rd.start==null||rd.ended)return;
+  if(v&&!x&&rd.first==null&&t>rd.start)rd.first=t;
+  const el=t-rd.start;$('#dClock').textContent=mmss(Math.max(0,rd.limit-el));$('#dBar').style.width=Math.min(100,el/rd.limit*100)+'%';
+  if(t-(DR.lastLive||0)>=0.4){DR.lastLive=t;
+    if(DR.key==='silence'&&rd.first==null)$('#dLive').innerHTML=`<span class="z" style="background:${el<2?'var(--ok)':'var(--tense)'}">${el.toFixed(1)}秒</span>`;
+    if(DR.key==='speed'&&DR.target&&!rd.pre){const w=R.frames.filter(f=>f.t>t-4&&f.t>rd.start),vs=w.filter(f=>f.v&&!f.x).length*0.03;
+      if(vs>=1.2){const r=(countPeaks(w)/vs/DR.target-1)*100;$('#dLive').innerHTML=`<span class="z" style="background:${Math.abs(r)<=15?'var(--ok)':'var(--tense)'}">${Math.abs(r)<=15?'ちょうどいい':r>0?'速い':'遅い'}（${r>=0?'+':''}${Math.round(r)}%）</span>`}}}
+  const sil=t-Math.max(R.lastVoiced,rd.start);
+  if(el>=rd.limit||(rd.first!=null&&sil>=1.6&&t-rd.first>=2)||(rd.first==null&&el>=8))endRound(t);
+}
+async function endRound(t){
+  const rd=DR.rd;rd.ended=true;rd.end=t;
+  await sleep(900);if(!R.running)return;
+  const fins=R.finals.filter(f=>f.t>rd.start&&f.t<=rd.end+1.2).map(f=>f.text);if(R.interim)fins.push(R.interim);
+  const fr=R.frames.filter(f=>f.t>=rd.start&&f.t<=rd.end),vs=fr.filter(f=>f.v&&!f.x).length*((fr.length>1?(fr[fr.length-1].t-fr[0].t)/(fr.length-1):0.03));
+  Object.assign(rd,{fins,lag:rd.first==null?null:rd.first-rd.start,voiced:vs,tempo:vs>0?countPeaks(fr)/vs:null});
+  if(rd.pre){if(DR.calib&&rd.tempo&&rd.voiced>=3){DR.target=rd.tempo}
+    $('#dFb').innerHTML=`<div class="card"><div class="res" style="color:var(--ok)">準備OK</div><p class="note" style="margin:4px 0 0">${DR.calib?(DR.target?'あなたのいつものペースを測りました。ここから採点します。':'ペースを測れませんでした。もう少し長く話してください。'):'ここから、この話を深掘りします。'}</p></div>`;
+    if(DR.calib&&!DR.target){DR.i--;}
+    setTimeout(()=>{if(R.running)nextRound()},2200);return}
+  const j=judgeDrill(DR.key,rd,{target:DR.target});DR.res.push({ok:j.ok,q:rd.q,head:j.head});renderDots();
+  $('#dFb').innerHTML=`<div class="card"><div class="res" style="color:${j.ok?'var(--ok)':'var(--tense)'}">${j.ok?'○':'×'} ${esc(j.head)}</div>${j.quote?`<q>${esc(j.quote)}</q>`:''}${j.hint?`<p class="hint">${j.hint.replace(/<(?!\/?b>)/g,'&lt;')}</p>`:''}</div>`;
+  $('#dNext').hidden=false;$('#dNext').textContent=DR.res.length>=5?'結果を見る':'次へ';
+  clearTimeout(DR.autoT);DR.autoT=setTimeout(()=>{if(R.running&&!$('#dNext').hidden)nextRound()},j.ok?3500:7000);
+}
+$('#dNext').addEventListener('click',()=>{clearTimeout(DR.autoT);nextRound()});
+$('#dStop').addEventListener('click',()=>{clearTimeout(DR.autoT);cleanup();R.mode=null;$('#prep').classList.remove('on');show('drill');toast('特訓をやめました')});
+function finishDrill(){
+  clearTimeout(DR.autoT);cleanup();R.mode=null;DR.i=99;renderDots();
+  const ok=DR.res.filter(r=>r.ok).length;DB.drills=DB.drills||{};const rec=DB.drills[DR.key]||{best:0,runs:[]};
+  const prev=rec.runs.length?rec.runs[rec.runs.length-1].score:null;rec.runs.push({date:Date.now(),score:ok});rec.best=Math.max(rec.best,ok);DB.drills[DR.key]=rec;save();
+  $('#dFace').innerHTML=face(3,ok>=4?'smile':ok>=2?'neutral':'stern',false);
+  $('#dPrompt').textContent=ok>=4?'いいですね。かなり身についています。':ok>=2?'あと少し。もう一回いきましょう。':'まだ崩れやすいですね。何回か繰り返しましょう。';
+  $('#dPhase').textContent='結果';$('#dClock').textContent=`${ok}/5`;$('#dLive').innerHTML='';
+  $('#dFb').innerHTML=`<div class="card"><div class="res">${ok}/5 できた${prev!=null?`<small style="font-size:15px;color:var(--mute);font-weight:700">（前回 ${prev}/5）</small>`:''}</div>
+    <ul class="reads" style="margin-top:8px">${DR.res.map(r=>`<li><b style="color:${r.ok?'var(--ok)':'var(--tense)'}">${r.ok?'○':'×'} ${esc(r.head)}</b><small>${esc(r.q)}</small></li>`).join('')}</ul></div>
+    <div class="row" style="justify-content:center"><button class="btn red" type="button" id="dAgain">もう一回</button><button class="btn ghost" type="button" id="dBack">特訓一覧へ</button></div>`;
+  $('#dNext').hidden=true;$('#dStop').hidden=true;
+  $('#dAgain').onclick=()=>{$('#dStop').hidden=false;startDrill(DR.key)};$('#dBack').onclick=()=>{$('#dStop').hidden=false;show('drill')};
+}
+
 /* ---- 結果 ---- */
 function renderFail(where){
   $('#resBody').innerHTML=`<h1>測れませんでした</h1><div class="card"><p style="margin:0"><b>${where}の声がほとんど拾えませんでした。</b>スマホを口から30cmくらいに近づけて、最後まで話し続けてください。黙っている時間が長いと測れません。</p></div>
@@ -850,6 +1209,11 @@ function renderResult(s,clips){
     <span class="badge" style="background:${s.clear?'var(--ok)':'var(--tense)'}">Lv${s.lv} ${s.clear?'クリア':'不合格'}</span>
 </div></div>
     <p class="note">40未満でクリア。質問：${esc(s.q)}</p></div>`;
+  {const C=s.content;
+   h+=`<div class="card"><h2>答えの中身の崩れ</h2>`+(C?`<ul class="reads cont">${C.map(x=>`<li class="${x.state}"><span class="st">${x.state==='bad'?'崩れた':x.state==='ok'?'OK':'判定できず'}</span><div><b>${esc(x.head)}</b>${x.detail?`<small>${esc(x.detail)}</small>`:''}${x.quote?`<q>${esc(x.quote)}</q>`:''}</div></li>`).join('')}</ul><p class="note">割り込まれる前の最初の答えと、割り込まれた後の答えを比べています。文字起こしから機械的に判定しているので、聞き間違いがあるとずれることがあります。</p>`
+     :`<p style="margin:0">文字起こしが取れなかったので、中身は判定できませんでした。</p>`)+`</div>`}
+  {const map={conc:'conc',ans:'ans',spec:'spec',len:'len',loop:'len'},ks=[...new Set((s.content||[]).filter(c=>c.state==='bad'&&map[c.key]).map(c=>map[c.key]).concat(s.items.filter(i=>i.score>=50&&(i.key==='speed'||i.key==='pause'||i.key==='longest')).map(i=>i.key==='speed'?'speed':'silence')))].slice(0,2);
+   if(ks.length)h+=`<div class="card"><h2>苦手を狙い撃ちする</h2>${ks.map(k=>{const d=DRILLS.find(x=>x.key===k);return`<div class="dcard" style="padding:8px 0"><div><b>${esc(d.name)}</b><p>${esc(d.desc)}（約2分）</p></div><button class="btn red" type="button" data-drill="${k}">特訓する</button></div>`}).join('')}</div>`}
   h+=`<div class="card"><h2>面接官にはこう見えていた</h2>`+(rd.length?`<ul class="reads">${rd.map(r=>`<li><b>${esc(r.h)}</b><small>${esc(r.s)}</small></li>`).join('')}</ul>`:`<p style="margin:0">圧がかかっても、話し方はほとんど変わりませんでした。</p>`)+`</div>`;
   if(clips&&clips.base.pcm.length&&clips.worst.pcm.length){
     const hasV=clips.worst.frames&&clips.worst.frames.length>5;
@@ -859,19 +1223,20 @@ function renderResult(s,clips){
       </div>${clips.worst.line?`<p class="note">直前の面接官：「${esc(clips.worst.line)}」</p>`:''}<p class="note">${hasV?'映像と音声':'音声'}はこの画面を閉じると消えます。</p></div>`;
   }
   h+=`<div class="row" style="margin-bottom:14px">${next?`<button class="btn ${s.clear?'red':'ghost'}" type="button" data-act="next">Lv${s.lv+1}に挑戦</button>`:''}<button class="btn ${s.clear&&next?'ghost':'red'}" type="button" data-act="retry">別の質問で Lv${s.lv}</button><button class="btn ghost" type="button" data-act="home">戻る</button></div>`;
-  h+=`<details class="card"><summary><b>くわしい数値</b></summary><table class="tbl"><thead><tr><th>項目</th><th>基準</th><th>本番</th><th>差</th></tr></thead><tbody>
+  h+=`<details class="card"><summary><b>くわしい数値</b></summary><table class="tbl"><thead><tr><th>項目</th><th>雑談</th><th>本題</th><th>差</th></tr></thead><tbody>
     ${s.items.map(x=>{const d=['字/分','Hz','bpm'].includes(x.unit)?0:1;const col=x.score>=50?'var(--tense)':x.score>=25?'var(--warn)':'var(--ok)';
       return`<tr><td>${esc(x.label)}<div class="bar"><i style="width:${x.score}%;background:${col}"></i></div></td><td>${fmt(x.a,d)}</td><td>${fmt(x.b,d)}</td><td>${sgn(x.dv,x.du==='%'?0:1)}${esc(x.du)}</td></tr>`}).join('')}
     </tbody></table>
     <p class="note">崩れ度は各項目の点数（0〜100）の平均。50点の目安：速さ±15%、つなぎ言葉+2回/分、長い沈黙+1回/分、最長沈黙+2秒、声の高さ+2半音、声の大きさ±4dB、心拍+15bpm、目線・うつむき+15ポイント、まばたき+10回/分、顔の動き+50%。</p>
     ${s.mB.habits.length?`<p class="note">本番の口癖：${s.mB.habits.map(x=>`${esc(x.label)} ${x.n}回`).join('、')}</p>`:''}
     ${!s.textA&&!s.textB?'<p class="note">文字起こしが取れなかったため、速さは音の山の数から推定しています。</p>':''}</details>`;
-  if(s.textA||s.textB)h+=`<details class="card"><summary><b>文字起こし</b></summary><p class="note">最初の20秒</p><div class="tx">${esc(s.textA||'（なし）')}</div><p class="note">圧がかかってから</p><div class="tx">${esc(s.textB||'（なし）')}</div></details>`;
+  if(s.textA||s.textB)h+=`<details class="card"><summary><b>文字起こし</b></summary><p class="note">雑談（普段）</p><div class="tx">${esc(s.textA||'（なし）')}</div><p class="note">本題</p><div class="tx">${esc(s.textB||'（なし）')}</div></details>`;
   $('#resBody').innerHTML=h;
   if(clips&&clips.worst.frames&&clips.worst.frames.length&&$('#replay')){const im=new Image();im.onload=()=>{const cv=$('#replay');if(!cv)return;cv.width=im.naturalWidth;cv.height=im.naturalHeight;cv.getContext('2d').drawImage(im,0,0)};im.src=clips.worst.frames[0].img}
 }
 $('#resBody').addEventListener('click',e=>{
   const c=e.target.closest('[data-clip]');if(c&&CLIPS){play(CLIPS[c.dataset.clip],c);return}
+  const dr=e.target.closest('[data-drill]');if(dr){if(PLAY&&PLAY.src){try{PLAY.src.stop()}catch(e){}}startDrill(dr.dataset.drill);return}
   const a=e.target.closest('[data-act]');if(!a)return;
   if(PLAY&&PLAY.src){try{PLAY.src.stop()}catch(e){}}
   if(a.dataset.act==='home')show('home');
