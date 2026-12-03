@@ -56,6 +56,8 @@ h2{font-size:18px;margin:0 0 10px}
 .qlist button{display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;font-size:15px}
 .qlist button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
 .qlist .x{margin-left:auto;color:var(--mute);font-size:13px;padding:4px 8px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}.cats button{flex:none;min-height:36px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer}.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qlist{max-height:380px;overflow-y:auto}.qlist button{flex:none;line-height:1.45}.qlist .stars{flex:none;width:3.2em;color:var(--warn);font-size:13px;letter-spacing:1px}
 .nextq{display:grid;gap:4px}.nextq b{font-size:20px;line-height:1.4}.nextq small{color:var(--mute)}.qmeta{font-size:14px;color:var(--mute)}.qmeta i{font-style:normal;color:var(--warn);letter-spacing:1px;margin-right:6px}
 .set summary{cursor:pointer;font-weight:700}
 .tg{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
@@ -64,7 +66,7 @@ h2{font-size:18px;margin:0 0 10px}
 .notes li{margin:4px 0}
 /* 面接中 */
 #rec{text-align:center}
-.stage{position:relative;margin:0 auto;max-width:420px;border-radius:18px;background:var(--lvbg);padding:10px 10px 0;overflow:hidden;transition:background .6s}
+.stage{position:relative;margin:0 auto;max-width:520px;border-radius:18px;background:var(--lvbg);padding:10px 10px 0;overflow:hidden;transition:background .6s}
 .stage svg.big{width:min(62vw,250px);height:auto;display:block;margin:0 auto}
 .nod{animation:nod 2.6s ease-in-out infinite;transform-origin:100px 140px}
 @keyframes nod{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(3deg) translateY(2px)}90%{transform:rotate(0)}}
@@ -72,14 +74,16 @@ h2{font-size:18px;margin:0 0 10px}
 .talk .m{opacity:0}.talk .mo{animation:talk .18s infinite alternate}
 @keyframes talk{from{opacity:1;transform:scaleY(.4)}to{opacity:1;transform:scaleY(1)}}
 .mo{transform-origin:100px 114px}
-.self{position:absolute;right:10px;bottom:10px;width:30%;max-width:124px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.28);background:#000}
+.stage.cam{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;padding:10px}
+.stage.cam svg.big{width:100%;max-width:none}
+.self{position:relative;width:100%;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.22);align-self:stretch}
 .self[hidden]{display:none}
 .self video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
-.rec{position:absolute;left:6px;top:6px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;padding:2px 7px 2px 5px;border-radius:6px}
+.rec{position:absolute;left:8px;top:8px;font-size:13px!important;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;padding:2px 7px 2px 5px;border-radius:6px}
 .rec i{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:recb 1.2s steps(2,start) infinite}
 @keyframes recb{to{visibility:hidden}}
 .replay{display:block;width:100%;max-width:320px;margin:0 auto 12px;border-radius:12px;background:#000}
-.bubble{position:relative;margin:10px auto 0;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:clamp(17px,4.6vw,21px);line-height:1.45;min-height:3.4em;display:grid;place-items:center;text-wrap:balance}
+.bubble{position:relative;margin:10px auto 0;max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;font-size:clamp(17px,4.6vw,21px);line-height:1.45;min-height:3.4em;display:grid;place-items:center;text-wrap:balance}
 .bubble.hit{border-color:var(--tense);box-shadow:0 0 0 2px var(--tense)}
 .phase{display:flex;justify-content:space-between;align-items:center;max-width:420px;margin:12px auto 4px;font-size:14px;color:var(--mute)}
 .phase b{font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -159,10 +163,14 @@ h2{font-size:18px;margin:0 0 10px}
   <p class="lead">1回60秒。最初の20秒は穏やかに聞かれ、そこから急に圧がかかります。その前後で話し方がどれだけ変わったかが「崩れ度」。40未満でクリアです。</p>
   <div class="lvs" id="lvList"></div>
   <div class="card">
-    <h2>次の質問</h2>
-    <div class="nextq"><span id="qMeta" class="qmeta"></span><b id="qText"></b><small id="qFu" style="color:var(--tense);font-weight:700"></small><small id="qLeft"></small></div>
-    <div class="row" style="margin:10px 0 12px"><button class="btn ghost" id="qSkip" type="button">別の質問にする</button></div>
-    <form class="row" id="qForm"><input id="qCustom" placeholder="自分で質問を追加する（次に出ます）" autocomplete="off"><button class="btn ghost" type="submit">追加</button></form>
+    <h2>出題範囲</h2>
+    <p class="note" style="margin:0 0 10px">何を聞かれるかは、面接官が口にするまで分かりません。範囲の中から、★の多い質問ほど出やすくなっています。</p>
+    <div class="cats" id="qCats"></div>
+    <p class="note" id="qCount" style="margin:0 0 12px"></p>
+    <details><summary style="cursor:pointer;font-weight:700;min-height:32px" id="qCustomSum">自分で追加した質問</summary>
+      <div id="qList" class="qlist" style="margin-top:8px"></div>
+      <form class="row" id="qForm"><input id="qCustom" placeholder="自分で質問を追加する" autocomplete="off"><button class="btn ghost" type="submit">追加</button></form>
+    </details>
   </div>
   <button id="go" class="btn red wide" type="button" style="min-height:60px;font-size:18px;margin-bottom:14px">面接を始める</button>
   <details class="card set">
@@ -495,19 +503,19 @@ const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const lvBg=lv=>dark()?LV[lv-1].bgd:LV[lv-1].bg;
 
 /* ---- 保存 ---- */
-let DB={sessions:[],best:{},deck:[],lv:1,tts:true,cam:true};
+let DB={sessions:[],best:{},customQ:[],recent:[],qcat:'すべて',lv:1,tts:true,cam:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)DB=Object.assign(DB,s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
-/* 山札：★★★をシャッフル→★★→★→無印。使い切ったら作り直す */
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function buildDeck(){return[3,2,1,0].flatMap(st=>shuffle(QBANK.filter(x=>x.s===st)).map(x=>({s:x.s,c:x.c,q:x.q})))}
-if(!Array.isArray(DB.deck)||!DB.deck.length||!DB.deck[0].q)DB.deck=buildDeck();
-const curQ=()=>{if(!DB.deck.length)DB.deck=buildDeck();return DB.deck[0]};
-/* 深掘り：★の多いものから最大6問選び、リストの順番で聞く */
-function pickFollowUps(q){const b=QBANK.find(x=>x.q===q);if(!b||!b.f.length)return[];
-  const idx=b.f.map((f,i)=>({i,s:f.s,r:Math.random()})).sort((a,c)=>c.s-a.s||a.r-c.r).slice(0,6).map(x=>x.i).sort((a,c)=>a-c);
-  return idx.map(i=>b.f[i].q)}
-function nextQ(){DB.deck.shift();if(!DB.deck.length)DB.deck=buildDeck();save()}
+/* 質問：リスト全部（★の多い順）＋自分で追加した質問 */
+const QSORT=[...QBANK].sort((a,b)=>b.s-a.s);
+const allQ=()=>QSORT.map(x=>({s:x.s,c:x.c,q:x.q})).concat((DB.customQ||[]).map(q=>({s:null,c:'自分で追加',q})));
+/* 範囲の中から、★の多い質問ほど出やすく選ぶ。直近に出た質問はしばらく出さない */
+const pool=()=>allQ().filter(x=>DB.qcat==='すべて'||x.c===DB.qcat);
+function pickQ(){let p=pool();if(!p.length)p=allQ();
+  const rec=(DB.recent||[]).slice(-Math.min(8,p.length-1));const cand=p.filter(x=>!rec.includes(x.q));const c=cand.length?cand:p;
+  const w=x=>x.s==null?3:[0.5,1,2,4][x.s];let r=Math.random()*c.reduce((a,x)=>a+w(x),0);
+  for(const x of c){r-=w(x);if(r<=0)return x}return c[c.length-1]}
+const CATS=['すべて',...new Set(QBANK.map(x=>x.c)),'自分で追加'];
 
 let toastT;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),4200)}
@@ -525,18 +533,19 @@ function renderHome(){
     const st=b==null?'未挑戦':b<CLEAR_LINE?`クリア済<br>ベスト ${b}`:`ベスト ${b}`;
     return`<button type="button" class="lv ${L.n===DB.lv?'on':''}" data-lv="${L.n}" style="--lvbg:${lvBg(L.n)}">
       <div class="face">${face(L.n,L.mB,false)}</div><div><b>Lv${L.n} ${esc(L.name)}</b><small>${esc(L.who)}さん・「${esc(L.lines[0])}」</small></div><div class="st" style="color:${b!=null&&b<CLEAR_LINE?'var(--ok)':'var(--mute)'}">${st}</div></button>`}).join('');
-  const q=curQ();
-  $('#qMeta').innerHTML=q.c==='自分で追加'?'自分で追加':`<i>${q.s?'★'.repeat(q.s):'無印'}</i>${esc(q.c)}`;
-  $('#qText').textContent=q.q;
-  const fb=QBANK.find(x=>x.q===q.q);$('#qFu').textContent=fb&&fb.f.length?'途中で深掘りされます':'';
-  const left=DB.deck.filter(x=>x.s===q.s&&x.c!=='自分で追加').length;
-  $('#qLeft').textContent=q.c==='自分で追加'?'':`${q.s?'★'.repeat(q.s):'無印'}の質問はこれを含めてあと${left}問。使い切ると次の★に進みます`;
+  if(!CATS.includes(DB.qcat))DB.qcat='すべて';
+  $('#qCats').innerHTML=CATS.map(c=>`<button type="button" data-cat="${esc(c)}" class="${c===DB.qcat?'on':''}">${esc(c)}</button>`).join('');
+  const n=pool().length;$('#qCount').textContent=n?`この範囲の質問：${n}問`:'この範囲にはまだ質問がありません（「すべて」から出します）';
+  $('#qCustomSum').textContent=`自分で追加した質問（${(DB.customQ||[]).length}）`;
+  $('#qList').innerHTML=(DB.customQ||[]).length?DB.customQ.map(q=>`<button type="button"><span>${esc(q)}</span><span class="x" data-del="${esc(q)}">削除</span></button>`).join(''):'<p class="note" style="margin:0">まだありません。</p>';
   $('#optTts').checked=!!DB.tts;$('#optCam').checked=DB.cam!==false;
   $('#go').textContent=`Lv${DB.lv} ${LV[DB.lv-1].name}の面接を始める`;
 }
 $('#lvList').addEventListener('click',e=>{const b=e.target.closest('.lv');if(!b)return;DB.lv=+b.dataset.lv;save();renderHome()});
-$('#qSkip').addEventListener('click',()=>{nextQ();renderHome()});
-$('#qForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#qCustom').value.trim();if(!v)return;DB.deck.unshift({s:3,c:'自分で追加',q:v});$('#qCustom').value='';save();renderHome()});
+$('#qCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){DB.qcat=b.dataset.cat;save();renderHome()}});
+$('#qList').addEventListener('click',e=>{
+  const d=e.target.closest('[data-del]');if(d){DB.customQ=DB.customQ.filter(q=>q!==d.dataset.del);save();renderHome()}});
+$('#qForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#qCustom').value.trim();if(!v)return;if(!DB.customQ.includes(v))DB.customQ.push(v);$('#qCustom').value='';save();renderHome()});
 $('#optTts').addEventListener('change',e=>{DB.tts=e.target.checked;save()});
 $('#optCam').addEventListener('change',e=>{DB.cam=e.target.checked;save()});
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
@@ -641,7 +650,7 @@ function beep(){try{const o=R.ac.createOscillator(),g=R.ac.createGain();o.freque
 
 async function begin(){
   if(R.running)return;
-  R.lv=DB.lv;R.q=curQ().q;R.fu=pickFollowUps(R.q);const L=LV[R.lv-1];
+  R.lv=DB.lv;R.q=pickQ().q;DB.recent=(DB.recent||[]).concat(R.q).slice(-20);save();R.fu=[]; /* 割り込みは面接官のセリフ */const L=LV[R.lv-1];
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('このブラウザではマイクを使えません。https のページを Safari / Chrome で開いてください。');return}
   const AUD={echoCancellation:false,noiseSuppression:false,autoGainControl:false},wantCam=DB.cam!==false;
   try{R.stream=await navigator.mediaDevices.getUserMedia({audio:AUD,video:wantCam?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
@@ -665,12 +674,12 @@ async function begin(){
   Object.assign(R,{frames:[],hr:[],text:'',interim:'',intr:[],excludeUntil:0,lastIntr:-1,phase:'base',baseStats:null,switchText:'',live:[],fillerTimes:[],lastFill:0,lastVoiced:0,said10:false,saidOpener:false,lastSay:0,lastSayEnd:0,lastLive:0,ttsBusy:false});
   $('#stage').style.setProperty('--lvbg',lvBg(R.lv));$('#stage').style.background=lvBg(R.lv);
   setFace(L.mA);$('#bubble').textContent='';$('#bubble').classList.remove('hit');
-  $('#qmini').textContent='質問：'+R.q;$('#pa').style.width='0';$('#pb').style.width='0';
+  $('#qmini').textContent='質問は面接官が読み上げます';$('#pa').style.width='0';$('#pb').style.width='0';
   $('#phaseLabel').textContent='基準を測っています';$('#clock').textContent=mmss(BASE_SEC);
   setNeedle(null);$('#cause').innerHTML='<em>最初の20秒であなたの「普段」を測ります</em>';
   $('#stopBtn').textContent='やめる';
   R.vis=[];R.vframes=[];R.cap=document.createElement('canvas');
-  $('#selfBox').hidden=!R.camOn;
+  $('#selfBox').hidden=!R.camOn;$('#stage').classList.toggle('cam',R.camOn);
   show('rec');
   if(R.camOn){const v=$('#selfView');v.srcObject=new MediaStream(R.stream.getVideoTracks());try{await v.play()}catch(e){}
     if(!FACE){prep('準備中','顔の読み取りを準備しています（初回は数秒かかります）');
@@ -680,6 +689,7 @@ async function begin(){
   $('#prep').classList.remove('on');
   R.cancelled=false;
   await say(`${L.who}です。よろしくお願いします。では、${R.q}`);
+  $('#qmini').textContent='質問：'+R.q;
   if(R.cancelled)return;
   R.t0=performance.now();R.running=true;
   startRec();
@@ -763,7 +773,7 @@ function cleanup(){
   if(R.rec){try{R.rec.onend=null;R.rec.stop()}catch(e){}}
   try{speechSynthesis.cancel()}catch(e){}
   try{cancelAnimationFrame(R.visRaf)}catch(e){}R.camOn=false;
-  try{$('#selfView').srcObject=null;$('#selfBox').hidden=true}catch(e){}
+  try{$('#selfView').srcObject=null;$('#selfBox').hidden=true;$('#stage').classList.remove('cam')}catch(e){}
   try{R.stream.getTracks().forEach(t=>t.stop());R.ac.close()}catch(e){}
 }
 $('#stopBtn').addEventListener('click',()=>{
@@ -790,7 +800,7 @@ async function finish(){
   const ses={id:Date.now().toString(36),date:Date.now(),lv:R.lv,q:R.q,overall:c.overall,items:c.items,worst:c.worst,clear,mA,mB,textA:tA.slice(0,1500),textB:tB.slice(0,2500),intr:R.intr.map(x=>x.line)};
   const prevBest=DB.best[R.lv];
   DB.best[R.lv]=prevBest==null?c.overall:Math.min(prevBest,c.overall);
-  DB.sessions.push(ses);nextQ();save();
+  DB.sessions.push(ses);save();
   renderResult(ses,makeClips());show('result');
 }
 
@@ -848,7 +858,7 @@ function renderResult(s,clips){
       <button type="button" class="clip bad" data-clip="worst" style="--c:var(--tense)"><span class="pl">▶ 再生</span><b>いちばん崩れた瞬間</b><small>${mmss(clips.worst.a)}〜${mmss(clips.worst.b)}${clips.worst.score!=null?`・針 ${clips.worst.score}`:''}</small></button>
       </div>${clips.worst.line?`<p class="note">直前の面接官：「${esc(clips.worst.line)}」</p>`:''}<p class="note">${hasV?'映像と音声':'音声'}はこの画面を閉じると消えます。</p></div>`;
   }
-  h+=`<div class="row" style="margin-bottom:14px">${next?`<button class="btn ${s.clear?'red':'ghost'}" type="button" data-act="next">Lv${s.lv+1}に挑戦</button>`:''}<button class="btn ${s.clear&&next?'ghost':'red'}" type="button" data-act="retry">次の質問で Lv${s.lv}</button><button class="btn ghost" type="button" data-act="home">戻る</button></div>`;
+  h+=`<div class="row" style="margin-bottom:14px">${next?`<button class="btn ${s.clear?'red':'ghost'}" type="button" data-act="next">Lv${s.lv+1}に挑戦</button>`:''}<button class="btn ${s.clear&&next?'ghost':'red'}" type="button" data-act="retry">別の質問で Lv${s.lv}</button><button class="btn ghost" type="button" data-act="home">戻る</button></div>`;
   h+=`<details class="card"><summary><b>くわしい数値</b></summary><table class="tbl"><thead><tr><th>項目</th><th>基準</th><th>本番</th><th>差</th></tr></thead><tbody>
     ${s.items.map(x=>{const d=['字/分','Hz','bpm'].includes(x.unit)?0:1;const col=x.score>=50?'var(--tense)':x.score>=25?'var(--warn)':'var(--ok)';
       return`<tr><td>${esc(x.label)}<div class="bar"><i style="width:${x.score}%;background:${col}"></i></div></td><td>${fmt(x.a,d)}</td><td>${fmt(x.b,d)}</td><td>${sgn(x.dv,x.du==='%'?0:1)}${esc(x.du)}</td></tr>`}).join('')}
