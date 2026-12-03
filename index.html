@@ -503,6 +503,10 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function buildDeck(){return[3,2,1,0].flatMap(st=>shuffle(QBANK.filter(x=>x.s===st)).map(x=>({s:x.s,c:x.c,q:x.q})))}
 if(!Array.isArray(DB.deck)||!DB.deck.length||!DB.deck[0].q)DB.deck=buildDeck();
 const curQ=()=>{if(!DB.deck.length)DB.deck=buildDeck();return DB.deck[0]};
+/* 深掘り：★の多いものから最大6問選び、リストの順番で聞く */
+function pickFollowUps(q){const b=QBANK.find(x=>x.q===q);if(!b||!b.f.length)return[];
+  const idx=b.f.map((f,i)=>({i,s:f.s,r:Math.random()})).sort((a,c)=>c.s-a.s||a.r-c.r).slice(0,6).map(x=>x.i).sort((a,c)=>a-c);
+  return idx.map(i=>b.f[i].q)}
 function nextQ(){DB.deck.shift();if(!DB.deck.length)DB.deck=buildDeck();save()}
 
 let toastT;
@@ -524,7 +528,7 @@ function renderHome(){
   const q=curQ();
   $('#qMeta').innerHTML=q.c==='自分で追加'?'自分で追加':`<i>${q.s?'★'.repeat(q.s):'無印'}</i>${esc(q.c)}`;
   $('#qText').textContent=q.q;
-  const fb=QBANK.find(x=>x.q===q.q);$('#qFu').textContent=fb&&fb.f.length?'あなたの答えに合わせて深掘りされます':'';
+  const fb=QBANK.find(x=>x.q===q.q);$('#qFu').textContent=fb&&fb.f.length?'途中で深掘りされます':'';
   const left=DB.deck.filter(x=>x.s===q.s&&x.c!=='自分で追加').length;
   $('#qLeft').textContent=q.c==='自分で追加'?'':`${q.s?'★'.repeat(q.s):'無印'}の質問はこれを含めてあと${left}問。使い切ると次の★に進みます`;
   $('#optTts').checked=!!DB.tts;$('#optCam').checked=DB.cam!==false;
@@ -637,7 +641,7 @@ function beep(){try{const o=R.ac.createOscillator(),g=R.ac.createGain();o.freque
 
 async function begin(){
   if(R.running)return;
-  R.lv=DB.lv;R.q=curQ().q;{const b=QBANK.find(x=>x.q===R.q);R.fuAll=b?b.f:[]}R.fuAsked=new Set();R.lastIntrLen=0;R.lastPhrase=null;const L=LV[R.lv-1];
+  R.lv=DB.lv;R.q=curQ().q;R.fu=pickFollowUps(R.q);const L=LV[R.lv-1];
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('このブラウザではマイクを使えません。https のページを Safari / Chrome で開いてください。');return}
   const AUD={echoCancellation:false,noiseSuppression:false,autoGainControl:false},wantCam=DB.cam!==false;
   try{R.stream=await navigator.mediaDevices.getUserMedia({audio:AUD,video:wantCam?{facingMode:'user',width:{ideal:640},height:{ideal:480}}:false})}
@@ -658,7 +662,7 @@ async function begin(){
     R.sp.onaudioprocess=e=>{if(R.running&&R.pcmLen<R.sr*75){const d=new Float32Array(e.inputBuffer.getChannelData(0));R.pcm.push(d);R.pcmLen+=d.length}};
     src.connect(R.sp);R.sp.connect(z);z.connect(R.ac.destination)}catch(e){R.sp=null}
   if(DB.tts&&window.speechSynthesis){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
-  Object.assign(R,{frames:[],hr:[],text:'',interim:'',intr:[],excludeUntil:0,lastIntr:-1,phase:'base',baseStats:null,switchText:'',live:[],fillerTimes:[],lastFill:0,lastVoiced:0,said10:false,lastLive:0,ttsBusy:false});
+  Object.assign(R,{frames:[],hr:[],text:'',interim:'',intr:[],excludeUntil:0,lastIntr:-1,phase:'base',baseStats:null,switchText:'',live:[],fillerTimes:[],lastFill:0,lastVoiced:0,said10:false,saidOpener:false,lastSay:0,lastSayEnd:0,lastLive:0,ttsBusy:false});
   $('#stage').style.setProperty('--lvbg',lvBg(R.lv));$('#stage').style.background=lvBg(R.lv);
   setFace(L.mA);$('#bubble').textContent='';$('#bubble').classList.remove('hit');
   $('#qmini').textContent='質問：'+R.q;$('#pa').style.width='0';$('#pb').style.width='0';
@@ -696,8 +700,9 @@ function tick(){
   }else{
     $('#clock').textContent=mmss(Math.max(0,TOTAL_SEC-t));$('#pb').style.width=Math.min(100,(t-BASE_SEC)/(TOTAL_SEC-BASE_SEC)*100)+'%';
     if(t-R.lastLive>=0.5){R.lastLive=t;updLive(t)}
-    if(L.last10&&!R.said10&&t>=TOTAL_SEC-10&&!R.ttsBusy){R.said10=true;R.intr.push({t,line:L.last10});say(L.last10,true)}
-    else if(t>=R.nextIntr&&!R.ttsBusy)interrupt(t);
+    if(!R.saidOpener){if(canTalk(t)){R.saidOpener=true;speakNow(t,L.opener);R.nextIntr=t+rand(...L.gap)}}
+    else if(L.last10&&!R.said10&&t>=TOTAL_SEC-10){if(canTalk(t)){R.said10=true;speakNow(t,L.last10)}}
+    else if(t>=R.nextIntr&&canTalk(t)){interrupt(t);R.nextIntr=t+rand(...L.gap)}
     if(t>=BASE_SEC+10)$('#stopBtn').textContent='答え終わった';
   }
   if(t>=TOTAL_SEC)finish();
@@ -709,20 +714,23 @@ function switchPhase(t){
   if(R.baseStats.ok)R.baseStats.vis=analyzeVis(R.vis.filter(v=>v.t<BASE_SEC));
   setFace(L.mB);$('#phaseLabel').textContent='本番：圧がかかっています';
   $('#stage').style.background=dark()?'#2a1416':'#f3d6d6';
-  R.nextIntr=t+rand(...L.gap);
-  R.intr.push({t,line:L.opener});say(L.opener,true);
+  R.saidOpener=false;R.nextIntr=Infinity;
   if(!R.baseStats.ok)$('#cause').innerHTML='<em>最初の20秒で声があまり拾えませんでした。このまま話し続けてください</em>';
 }
+/* 面接官は、あなたが話し終えて間が空いたときだけ話す */
+function speakNow(t,line){R.intr.push({t,line});R.lastSay=t;say(line,true).then(()=>{R.lastSayEnd=(performance.now()-R.t0)/1000})}
+function canTalk(t){
+  if(R.ttsBusy)return false;
+  const need=R.lv>=5?0.7:R.lv>=3?0.9:1.1;          /* 何秒黙ったら話し終えたとみなすか */
+  const quiet=t-Math.max(R.lastVoiced,R.excludeUntil);
+  const answered=R.lastVoiced>(R.lastSayEnd||0);    /* 前の質問のあと、何か答えたか */
+  return(answered&&quiet>=need)||quiet>=6;           /* 6秒以上黙り込んだら次へ */
+}
 function interrupt(t){
-  const L=LV[R.lv-1];const full=R.text+R.interim,recent=full.slice(R.lastIntrLen||0);
-  /* 質問リストの深掘りを、もう話した内容は飛ばして出す */
-  let line=nextFollowUp(R.fuAll||[],R.fuAsked,full),isFu=!!line;
-  if(!line){let i;do{i=Math.floor(Math.random()*L.lines.length)}while(i===R.lastIntr&&L.lines.length>1);R.lastIntr=i;line=L.lines[i]}
-  /* 直前の言葉（なければ話の中心）を拾って聞き返す */
-  const ph=recentPhrase(recent)||extractTopic(full);
-  if(ph&&ph!==R.lastPhrase&&(isFu||R.lv>=3)){line=echoLine(R.lv,ph,line);R.lastPhrase=ph}
-  R.lastIntrLen=full.length;
-  R.intr.push({t,line});say(line,true);R.nextIntr=t+rand(...L.gap)+2;
+  const L=LV[R.lv-1];let line;
+  if(R.fu&&R.fu.length)line=R.fu.shift(); /* 質問リストの深掘りをリストの順で */
+  else{let i;do{i=Math.floor(Math.random()*L.lines.length)}while(i===R.lastIntr&&L.lines.length>1);R.lastIntr=i;line=L.lines[i]}
+  speakNow(t,line);
 }
 function updLive(t){
   if(!R.baseStats||!R.baseStats.ok)return;
